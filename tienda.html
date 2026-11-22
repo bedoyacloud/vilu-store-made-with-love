@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ViLu · Tienda — Pulseras, madera pintada y chocolates hechos a mano</title>
+  <meta name="description"
+    content="Descubre la tienda de ViLu: pulseras, madera pintada y chocolates hechos a mano en Sevilla.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ViLu">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://tiendas-vilu.creatuapp.es/tienda.html">
+  <meta property="og:title" content="ViLu · Tienda — Pulseras, madera pintada y chocolates hechos a mano">
+  <meta property="og:description" content="Descubre la tienda de ViLu: pulseras, madera pintada y chocolates hechos a mano en Sevilla.">
+  <meta property="og:image" content="https://tiendas-vilu.creatuapp.es/img/logo.png">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__container">
+
+      <a class="logo" href="index.html">
+        <img class="logo__img" src="img/logo.png" alt="" width="163" height="200" loading="lazy">
+        <span class="logo__text">
+          <span class="logo__name">ViLu</span>
+          <span class="logo__tagline">Hecho con amor</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Inicio</a></li>
+          <li><a class="nav__link nav__link--active" href="tienda.html" aria-current="page">Tienda</a></li>
+          <li><a class="nav__link" href="taller.html">Taller</a></li>
+          <li><a class="nav__link" href="personalizados.html">Personalizados</a></li>
+          <li><a class="nav__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <!-- PEC 5 (JS): el contador del carrito sumará productos -->
+        <button class="cart" type="button" aria-label="Carrito: 2 productos">
+          <img src="img/icono-carrito.svg" alt="" width="24" height="24" loading="lazy">
+          <span class="cart__count">2</span>
+        </button>
+        <a class="btn btn--primary header__whatsapp" href="https://wa.me/34000000000">Pedir por WhatsApp</a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="cabecera-pagina">
+      <div class="container cabecera-pagina__container">
+        <p class="cabecera-pagina__eyebrow">Tienda</p>
+        <h1 class="cabecera-pagina__titulo">Todo lo que hacemos</h1>
+        <p class="cabecera-pagina__descripcion">Elige tu favorito y pídelo por WhatsApp. Si no encuentras lo que buscas,
+          lo hacemos para ti.</p>
+      </div>
+    </section>
+
+    <section class="catalogo">
+      <div class="container">
+
+        <div class="catalogo__barra">
+          <!-- PEC 5 (JS): los filtros mostrarán solo los productos de esa categoría -->
+          <div class="catalogo__filtros">
+            <button class="chip-filtro chip-filtro--activo" type="button">Todo</button>
+            <button class="chip-filtro" type="button">Pulseras</button>
+            <button class="chip-filtro" type="button">Madera pintada</button>
+            <button class="chip-filtro" type="button">Chocolates</button>
+          </div>
+
+          <!-- PEC 5 (JS): cambiará el orden de las tarjetas -->
+          <button class="catalogo__orden" type="button">
+            Ordenar por: Novedades
+            <span aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <p class="catalogo__contador">8 productos</p>
+
+        <div class="productos__grid">
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: pulsera de mostacillas</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Pulseras</span>
+              <h3 class="producto-card__nombre">Pulsera de mostacillas</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">15,00 €</span>
+                <button class="producto-card__anadir" type="button"
+                  aria-label="Añadir Pulsera de mostacillas al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: pulsera con dije dorado</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Pulseras</span>
+              <h3 class="producto-card__nombre">Pulsera con dije dorado</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">12,00 €</span>
+                <button class="producto-card__anadir" type="button"
+                  aria-label="Añadir Pulsera con dije dorado al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: pulsera fucsia con perlas</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Pulseras</span>
+              <h3 class="producto-card__nombre">Pulsera fucsia con perlas</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">14,00 €</span>
+                <button class="producto-card__anadir" type="button"
+                  aria-label="Añadir Pulsera fucsia con perlas al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: pulsera de colores</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Pulseras</span>
+              <h3 class="producto-card__nombre">Pulsera de colores</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">13,00 €</span>
+                <button class="producto-card__anadir" type="button" aria-label="Añadir Pulsera de colores al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: servilletero pintado</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Madera pintada</span>
+              <h3 class="producto-card__nombre">Servilletero pintado</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">10,00 €</span>
+                <button class="producto-card__anadir" type="button" aria-label="Añadir Servilletero pintado al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: soporte de móvil</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Madera pintada</span>
+              <h3 class="producto-card__nombre">Soporte de móvil</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">14,00 €</span>
+                <button class="producto-card__anadir" type="button" aria-label="Añadir Soporte de móvil al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: casita para huevos</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Madera pintada</span>
+              <h3 class="producto-card__nombre">Casita para huevos</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">16,00 €</span>
+                <button class="producto-card__anadir" type="button" aria-label="Añadir Casita para huevos al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto-card">
+            <div class="producto-card__foto">
+              <img src="img/icono-foto.svg" alt="" width="36" height="36" loading="lazy">
+              <p>Foto: caja de chocolates</p>
+            </div>
+            <div class="producto-card__info">
+              <span class="producto-card__etiqueta">Chocolates</span>
+              <h3 class="producto-card__nombre">Caja de chocolates</h3>
+              <div class="producto-card__precio-fila">
+                <span class="producto-card__precio">8,00 €</span>
+                <button class="producto-card__anadir" type="button" aria-label="Añadir Caja de chocolates al carrito">
+                  <img src="img/icono-mas.svg" alt="" width="22" height="22" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="banner-personalizados">
+      <div class="container">
+        <div class="banner-cta">
+          <div class="banner-cta__texto">
+            <p class="banner-cta__etiqueta">Personalizados</p>
+            <h2 class="banner-cta__titulo">¿Quieres un regalo único? Lo hacemos con su nombre</h2>
+            <p class="banner-cta__descripcion">Pulseras con iniciales, servilleteros y soportes pintados a tu gusto.</p>
+          </div>
+          <a class="btn btn--light" href="https://wa.me/34000000000">
+            Pedir por WhatsApp
+            <img src="img/icono-flecha-terracota.svg" alt="" width="20" height="20" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="beneficios">
+      <div class="container beneficios__grid">
+
+        <div class="beneficio">
+          <span class="beneficio__icono">
+            <img src="img/icono-envio.svg" alt="" width="26" height="26" loading="lazy">
+          </span>
+          <span class="beneficio__texto">
+            <span class="beneficio__titulo">Envíos a toda España</span>
+            <span class="beneficio__descripcion">Recogida gratis en Sevilla</span>
+          </span>
+        </div>
+
+        <div class="beneficio">
+          <span class="beneficio__icono">
+            <img src="img/icono-regalo.svg" alt="" width="26" height="26" loading="lazy">
+          </span>
+          <span class="beneficio__texto">
+            <span class="beneficio__titulo">Envoltorio de regalo</span>
+            <span class="beneficio__descripcion">Incluido en todos los pedidos</span>
+          </span>
+        </div>
+
+        <div class="beneficio">
+          <span class="beneficio__icono">
+            <img src="img/icono-pago.svg" alt="" width="26" height="26" loading="lazy">
+          </span>
+          <span class="beneficio__texto">
+            <span class="beneficio__titulo">Pago fácil</span>
+            <span class="beneficio__descripcion">Bizum o efectivo al recoger</span>
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer__columns">
+
+        <div>
+          <a class="logo logo--light" href="index.html">
+            <img class="logo__img" src="img/logo.png" alt="" width="163" height="200" loading="lazy">
+            <span class="logo__text">
+              <span class="logo__name">ViLu</span>
+              <span class="logo__tagline logo__tagline--light">Hecho con amor</span>
+            </span>
+          </a>
+          <p class="footer__text">Pulseras, madera pintada y chocolates hechos a mano por dos hermanas emprendedoras en
+            Sevilla.</p>
+          <ul class="social">
+            <li><a class="social__link" href="https://www.instagram.com/vilu.hechoconamor"
+                aria-label="Instagram de ViLu"><img src="img/icono-instagram.svg" alt="" width="22" height="22" loading="lazy"></a>
+            </li>
+            <li><a class="social__link" href="https://www.tiktok.com/@vilu.hechoconamor"
+                aria-label="TikTok de ViLu"><img src="img/icono-tiktok.svg" alt="" width="22" height="22" loading="lazy"></a></li>
+            <li><a class="social__link" href="https://wa.me/34000000000" aria-label="WhatsApp de ViLu"><img
+                  src="img/icono-whatsapp.svg" alt="" width="22" height="22" loading="lazy"></a></li>
+          </ul>
+        </div>
+
+        <nav aria-label="Explora">
+          <h2 class="footer__title">Explora</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="index.html">Inicio</a></li>
+            <li><a class="footer__link" href="tienda.html">Tienda</a></li>
+            <li><a class="footer__link" href="taller.html">Taller</a></li>
+            <li><a class="footer__link" href="personalizados.html">Personalizados</a></li>
+            <li><a class="footer__link" href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer__title">Ayuda</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="contacto.html">Envíos y entregas</a></li>
+            <li><a class="footer__link" href="personalizados.html">Pedidos personalizados</a></li>
+            <li><a class="footer__link" href="contacto.html#preguntas">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Novedades</h2>
+          <!-- PEC 5 (JS): validar correo -->
+          <form class="newsletter" action="#" method="post">
+            <label class="newsletter__label" for="newsletter-email">Recibe las nuevas colecciones en tu correo.</label>
+            <div class="newsletter__box">
+              <input class="newsletter__input" type="email" id="newsletter-email" name="email" placeholder="Tu correo"
+                required>
+              <button class="btn btn--primary" type="submit">Suscribirme</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 ViLu · Hecho a mano en Sevilla</p>
+        <p>Made with <span aria-hidden="true">❤️</span><span class="visually-hidden"> love</span> by <a
+            class="footer__link" href="https://creatuapp.es" target="_blank" rel="noopener noreferrer">creatuapp.es</a>
+        </p>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+
+</body>
