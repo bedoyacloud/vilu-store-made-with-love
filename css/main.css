@@ -389,11 +389,17 @@ ul {
   justify-content: center;
   width: 100%;
   height: 32.5rem;
-  border: 2px dashed var(--color-linea);
+  overflow: hidden;
   border-radius: 2rem;
   background-color: var(--color-rosa-arena);
   color: var(--color-gris);
   font-weight: 700;
+}
+
+.hero__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero__badge {
@@ -486,6 +492,13 @@ ul {
   background-color: var(--color-crema);
   color: var(--color-gris);
   font-size: 0.875em;
+  overflow: hidden;
+}
+
+.categoria-card__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .categoria-card__texto {
@@ -559,10 +572,17 @@ ul {
   height: 15.75rem;
   padding: 0 1rem;
   border-radius: 0.875rem;
+  overflow: hidden;
   background-color: var(--color-rosa-arena);
   color: var(--color-gris);
   font-size: 0.875em;
   text-align: center;
+}
+
+.producto-card__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .producto-card__info {
@@ -693,9 +713,16 @@ ul {
   width: 30rem;
   height: 35rem;
   border-radius: 2rem;
+  overflow: hidden;
   background-color: var(--color-blanco);
   color: var(--color-gris);
   font-size: 0.875em;
+}
+
+.taller__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .taller__texto {
@@ -979,10 +1006,16 @@ ul {
   width: 32.5rem;
   height: 35rem;
   border-radius: 2rem;
+  overflow: hidden;
   background-color: var(--color-rosa-arena);
   color: var(--color-gris);
   font-size: 0.875em;
   text-align: center;
+}
+.quienes-somos__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .quienes-somos__texto {
@@ -1050,10 +1083,16 @@ ul {
   gap: 0.625rem;
   aspect-ratio: 1 / 1;
   border-radius: 1.25rem;
+  overflow: hidden;
   background-color: var(--color-rosa-arena);
   color: var(--color-gris);
   font-size: 0.875em;
   text-align: center;
+}
+.galeria__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* 21. QUÉ PUEDES PERSONALIZAR (personalizados) */
