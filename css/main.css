@@ -439,7 +439,6 @@ ul {
   font-size: 0.875em;
 }
 
-
 /* 9. CATEGORÍAS */
 .section-heading {
   display: flex;
@@ -1266,7 +1265,30 @@ ul {
   height: auto;
 }
 
-/* 25. RESPONSIVE */
+/* 25. VIDEOS DE PROCESO (taller) */
+.taller-proceso {
+  padding-block: 96px;
+}
+
+.taller-proceso__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.taller-proceso__item {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(43, 30, 26, 0.06);
+}
+
+.taller-proceso__video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 26. RESPONSIVE */
 @media (max-width: 1200px) {
   .footer__columns {
     grid-template-columns: repeat(2, 1fr);
@@ -1353,13 +1375,13 @@ ul {
     grid-template-columns: repeat(2, 1fr);
   }
 
-    .galeria__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .historia-videos__grid {
     grid-template-columns: 1fr;
-  }  
+  }
+
+  .taller-proceso {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
