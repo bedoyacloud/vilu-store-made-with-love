@@ -1352,6 +1352,14 @@ ul {
   .galeria__grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+    .galeria__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .historia-videos__grid {
+    grid-template-columns: 1fr;
+  }  
 }
 
 @media (max-width: 480px) {
