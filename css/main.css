@@ -1243,7 +1243,30 @@ ul {
   margin-top: 0.625rem;
 }
 
-/* 24. RESPONSIVE */
+/* 24. NUESTRA HISTORIA */
+.historia-videos {
+  padding-block: 96px;
+}
+
+.historia-videos__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.historia-videos__item {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(43, 30, 26, 0.06);
+}
+
+.historia-videos__video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 25. RESPONSIVE */
 @media (max-width: 1200px) {
   .footer__columns {
     grid-template-columns: repeat(2, 1fr);
