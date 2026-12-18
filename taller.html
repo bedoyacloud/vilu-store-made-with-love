@@ -67,7 +67,7 @@
           </span>
         </a>
 
-        <nav class="nav" aria-label="Menú principal">
+        <nav class="nav" id="menu-principal" aria-label="Menú principal">
           <ul class="nav__list">
             <li><a class="nav__link" href="index.html">Inicio</a></li>
             <li><a class="nav__link" href="tienda.html">Tienda</a></li>
@@ -91,6 +91,8 @@
           </ul>
         </nav>
 
+        <div class="menu-fondo"></div>
+
         <div class="header__actions">
           <!-- PEC 5 (JS): el contador del carrito sumará productos -->
           <button class="cart" type="button" aria-label="Carrito: 2 productos">
@@ -108,6 +110,17 @@
             href="https://wa.me/34670526950"
             >Pedir por WhatsApp</a
           >
+          <button
+            class="menu-boton"
+            type="button"
+            aria-label="Menú"
+            aria-controls="menu-principal"
+            aria-expanded="false"
+          >
+            <span class="menu-boton__linea"></span>
+            <span class="menu-boton__linea"></span>
+            <span class="menu-boton__linea"></span>
+          </button>
         </div>
       </div>
     </header>
