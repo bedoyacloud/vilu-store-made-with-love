@@ -36,6 +36,7 @@
   --color-linea: #e8dcd3;
   --color-rosa-arena: #f3dcd2;
   --color-sombra: #2b1e1a80;
+  --color-lightbox-fondo: #2b1e1aed;
 
   --font-main: "DM Sans", Arial, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
@@ -1322,7 +1323,82 @@ ul {
   transform: rotate(-45deg);
 }
 
-/* 27. RESPONSIVE */
+/* 27. LIGHTBOX (galería de Taller) */
+.galeria__boton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  width: 100%;
+  max-width: 45rem;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0.75rem;
+  background-color: transparent;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox::backdrop {
+  background-color: var(--color-lightbox-fondo);
+}
+
+.lightbox__imagen {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 0.75rem;
+}
+
+.lightbox__cerrar,
+.lightbox__flecha {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-blanco);
+  color: var(--color-cacao);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.25);
+}
+
+.lightbox__cerrar {
+  top: 1rem;
+  right: 1rem;
+}
+
+.lightbox__flecha--izquierda {
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+}
+
+.lightbox__flecha--derecha {
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}
+
+/* 28. RESPONSIVE */
 @media (max-width: 1200px) {
   .footer__columns {
     grid-template-columns: repeat(2, 1fr);

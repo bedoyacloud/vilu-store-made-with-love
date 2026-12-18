@@ -279,52 +279,64 @@
 
           <div class="galeria__grid">
             <div class="galeria__foto">
-              <img
-                class="galeria__imagen"
-                src="img/taller/taller-madre-hija.jpg"
-                alt="Madre e hijas trabajando juntas en el taller"
-                loading="lazy"
-              />
+              <button class="galeria__boton" type="button">
+                <img
+                  class="galeria__imagen"
+                  src="img/taller/taller-madre-hija.jpg"
+                  alt="Madre e hijas trabajando juntas en el taller"
+                  loading="lazy"
+                />
+              </button>
             </div>
             <div class="galeria__foto">
-              <img
-                class="galeria__imagen"
-                src="img/taller/taller-tejiendo.jpg"
-                alt="Niña tejiendo una pulsera en el telar de madera"
-                loading="lazy"
-              />
+              <button class="galeria__boton" type="button">
+                <img
+                  class="galeria__imagen"
+                  src="img/taller/taller-tejiendo.jpg"
+                  alt="Niña tejiendo una pulsera en el telar de madera"
+                  loading="lazy"
+                />
+              </button>
             </div>
             <div class="galeria__foto">
-              <img
-                class="galeria__imagen"
-                src="img/pulseras/pulsera-colores-2.jpg"
-                alt="Pulseras de colores terminadas"
-                loading="lazy"
-              />
+              <button class="galeria__boton" type="button">
+                <img
+                  class="galeria__imagen"
+                  src="img/pulseras/pulsera-colores-2.jpg"
+                  alt="Pulseras de colores terminadas"
+                  loading="lazy"
+                />
+              </button>
             </div>
             <div class="galeria__foto">
-              <img
-                class="galeria__imagen"
-                src="img/pulseras/pulsera-colores-3.jpg"
-                alt="Pulsera tejida con cuentas de colores"
-                loading="lazy"
-              />
+              <button class="galeria__boton" type="button">
+                <img
+                  class="galeria__imagen"
+                  src="img/pulseras/pulsera-colores-3.jpg"
+                  alt="Pulsera tejida con cuentas de colores"
+                  loading="lazy"
+                />
+              </button>
             </div>
             <div class="galeria__foto">
-              <img
-                class="galeria__imagen"
-                src="img/madera/organizador-costura-abierto.jpg"
-                alt="Caja organizadora de madera pintada, abierta"
-                loading="lazy"
-              />
+              <button class="galeria__boton" type="button">
+                <img
+                  class="galeria__imagen"
+                  src="img/madera/organizador-costura-abierto.jpg"
+                  alt="Caja organizadora de madera pintada, abierta"
+                  loading="lazy"
+                />
+              </button>
             </div>
             <div class="galeria__foto">
-              <img
-                class="galeria__imagen"
-                src="img/madera/organizador-costura-tapa.jpg"
-                alt="Tapa de caja organizadora pintada con motivo de costura"
-                loading="lazy"
-              />
+              <button class="galeria__boton" type="button">
+                <img
+                  class="galeria__imagen"
+                  src="img/madera/organizador-costura-tapa.jpg"
+                  alt="Tapa de caja organizadora pintada con motivo de costura"
+                  loading="lazy"
+                />
+              </button>
             </div>
           </div>
         </div>
@@ -356,6 +368,27 @@
           </div>
         </div>
       </section>
+
+      <dialog class="lightbox" id="lightbox">
+        <button class="lightbox__cerrar" type="button" aria-label="Cerrar">
+          ✕
+        </button>
+        <button
+          class="lightbox__flecha lightbox__flecha--izquierda"
+          type="button"
+          aria-label="Foto anterior"
+        >
+          ←
+        </button>
+        <img class="lightbox__imagen" src="" alt="" />
+        <button
+          class="lightbox__flecha lightbox__flecha--derecha"
+          type="button"
+          aria-label="Foto siguiente"
+        >
+          →
+        </button>
+      </dialog>
     </main>
 
     <footer class="footer">
