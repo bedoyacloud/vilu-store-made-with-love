@@ -97,3 +97,30 @@ preguntas.forEach((pregunta) => {
     }
   });
 });
+
+/* 4. FILTROS DE TIENDA · tienda.html */
+const chipsFiltro = document.querySelectorAll(".chip-filtro");
+const productos = document.querySelectorAll(".producto-card");
+const contadorProductos = document.querySelector(".catalogo__contador");
+
+chipsFiltro.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    chipsFiltro.forEach((otroChip) => {
+      otroChip.classList.remove("chip-filtro--activo");
+    });
+    chip.classList.add("chip-filtro--activo");
+
+    const categoria = chip.dataset.categoria;
+    let visibles = 0;
+
+    productos.forEach((producto) => {
+      const coincide = categoria === "todo" || producto.dataset.categoria === categoria;
+      producto.style.display = coincide ? "" : "none";
+      if (coincide) visibles++;
+    });
+
+    if (contadorProductos) {
+      contadorProductos.textContent = `${visibles} productos`;
+    }
+  });
+});
