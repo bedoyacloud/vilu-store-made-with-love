@@ -79,3 +79,21 @@ if (lightbox) {
     if (e.key === "ArrowRight") cambiarFoto(1);
   });
 }
+
+/* 3. ACORDEÓN FAQ (cierra las demás) · contacto.html */
+const preguntas = document.querySelectorAll(".pregunta");
+
+preguntas.forEach((pregunta) => {
+  pregunta.addEventListener("toggle", () => {
+    const icono = pregunta.querySelector(".pregunta__icono");
+    icono.textContent = pregunta.open ? "−" : "+";
+
+    if (pregunta.open) {
+      preguntas.forEach((otra) => {
+        if (otra !== pregunta && otra.open) {
+          otra.open = false;
+        }
+      });
+    }
+  });
+});
