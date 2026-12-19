@@ -92,9 +92,7 @@
 
         <div class="menu-fondo"></div>
 
-        <div class="header__actions">
-          <!-- PEC 5 (JS): el contador del carrito sumará productos -->
-          <button class="cart" type="button" aria-label="Carrito: 2 productos">
+        <div class="header__actions">          <button class="cart" type="button" aria-label="Carrito: 0 productos">
             <img
               src="img/icono-carrito.svg"
               alt=""
@@ -102,7 +100,7 @@
               height="24"
               loading="lazy"
             />
-            <span class="cart__count">2</span>
+            <span class="cart__count">0</span>
           </button>
           <a
             class="btn btn--primary header__whatsapp"
@@ -295,7 +293,7 @@
           </div>
 
           <div class="productos__grid">
-            <article class="producto-card">
+            <article class="producto-card" data-precio="15">
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -326,7 +324,7 @@
               </div>
             </article>
 
-            <article class="producto-card">
+            <article class="producto-card" data-precio="12">
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -357,7 +355,7 @@
               </div>
             </article>
 
-            <article class="producto-card">
+            <article class="producto-card" data-precio="10">
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -388,7 +386,7 @@
               </div>
             </article>
 
-            <article class="producto-card">
+            <article class="producto-card" data-precio="8">
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -776,5 +774,18 @@
     </footer>
 
     <script src="js/main.js" defer></script>
+      <dialog class="carrito" id="carrito">
+      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">✕</button>
+      <h2 class="carrito__titulo">Tu cesta</h2>
+      <ul class="carrito__lista"></ul>
+      <p class="carrito__vacio">Tu cesta está vacía.</p>
+      <div class="carrito__total-fila">
+        <span>Total</span>
+        <span class="carrito__total">0,00 €</span>
+      </div>
+      <button class="carrito__enviar" type="button">
+        Enviar pedido por WhatsApp
+      </button>
+    </dialog>
   </body>
 </html>

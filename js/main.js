@@ -240,3 +240,168 @@ if (sliderHistoria) {
     });
   });
 }
+
+/* 7. CESTA DE COMPRA + PEDIDO POR WHATSAPP */
+const WHATSAPP_NUMERO = "34670526950";
+
+function leerCarrito() {
+  const guardado = localStorage.getItem("viluCarrito");
+  if (guardado) {
+    return JSON.parse(guardado);
+  } else {
+    return [];
+  }
+}
+
+function guardarCarrito(carrito) {
+  localStorage.setItem("viluCarrito", JSON.stringify(carrito));
+}
+
+function actualizarContadorCarrito() {
+  const carrito = leerCarrito();
+  let totalProductos = 0;
+
+  carrito.forEach((item) => {
+    totalProductos = totalProductos + item.cantidad;
+  });
+
+  const contadores = document.querySelectorAll(".cart__count");
+  contadores.forEach((contador) => {
+    contador.textContent = totalProductos;
+  });
+}
+
+actualizarContadorCarrito();
+
+/* Botón "+" de cada tarjeta de producto */
+const tarjetasProducto = document.querySelectorAll(".producto-card");
+
+tarjetasProducto.forEach((tarjeta) => {
+  const botonAnadir = tarjeta.querySelector(".producto-card__anadir");
+
+  if (botonAnadir) {
+    botonAnadir.addEventListener("click", () => {
+      const nombre = tarjeta.querySelector(".producto-card__nombre").textContent.trim();
+      const precio = Number(tarjeta.dataset.precio);
+
+      const carrito = leerCarrito();
+      const existente = carrito.find((item) => item.nombre === nombre);
+
+      if (existente) {
+        existente.cantidad = existente.cantidad + 1;
+      } else {
+        carrito.push({ nombre: nombre, precio: precio, cantidad: 1 });
+      }
+
+      guardarCarrito(carrito);
+      actualizarContadorCarrito();
+    });
+  }
+});
+
+/* Dialog de la cesta */
+const dialogoCarrito = document.querySelector("#carrito");
+const botonesCart = document.querySelectorAll(".cart");
+
+function pintarCarrito() {
+  const carrito = leerCarrito();
+  const lista = dialogoCarrito.querySelector(".carrito__lista");
+  const vacio = dialogoCarrito.querySelector(".carrito__vacio");
+  const totalFila = dialogoCarrito.querySelector(".carrito__total-fila");
+  const botonEnviar = dialogoCarrito.querySelector(".carrito__enviar");
+  const totalTexto = dialogoCarrito.querySelector(".carrito__total");
+
+  lista.innerHTML = "";
+
+  if (carrito.length === 0) {
+    vacio.style.display = "block";
+    lista.style.display = "none";
+    totalFila.style.display = "none";
+    botonEnviar.style.display = "none";
+    return;
+  }
+
+  vacio.style.display = "none";
+  lista.style.display = "flex";
+  totalFila.style.display = "flex";
+  botonEnviar.style.display = "block";
+
+  let total = 0;
+
+  carrito.forEach((item) => {
+    total = total + item.precio * item.cantidad;
+
+    const li = document.createElement("li");
+    li.className = "carrito__item";
+
+    const infoDiv = document.createElement("div");
+    const nombreSpan = document.createElement("span");
+    nombreSpan.className = "carrito__item-nombre";
+    nombreSpan.textContent = item.nombre;
+
+    const cantidadSpan = document.createElement("span");
+    cantidadSpan.className = "carrito__item-cantidad";
+    cantidadSpan.textContent = item.cantidad + " x " + item.precio.toFixed(2) + " €";
+
+    infoDiv.appendChild(nombreSpan);
+    infoDiv.appendChild(document.createElement("br"));
+    infoDiv.appendChild(cantidadSpan);
+
+    const quitarBoton = document.createElement("button");
+    quitarBoton.className = "carrito__item-quitar";
+    quitarBoton.type = "button";
+    quitarBoton.textContent = "Quitar";
+    quitarBoton.addEventListener("click", () => {
+      const carritoActual = leerCarrito();
+      const nuevoCarrito = carritoActual.filter((unItem) => unItem.nombre !== item.nombre);
+      guardarCarrito(nuevoCarrito);
+      actualizarContadorCarrito();
+      pintarCarrito();
+    });
+
+    li.appendChild(infoDiv);
+    li.appendChild(quitarBoton);
+    lista.appendChild(li);
+  });
+
+  totalTexto.textContent = total.toFixed(2) + " €";
+}
+
+if (dialogoCarrito) {
+  botonesCart.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      pintarCarrito();
+      dialogoCarrito.showModal();
+    });
+  });
+
+  const botonCerrarCarrito = dialogoCarrito.querySelector(".carrito__cerrar");
+  botonCerrarCarrito.addEventListener("click", () => {
+    dialogoCarrito.close();
+  });
+
+  const botonEnviarWhatsApp = dialogoCarrito.querySelector(".carrito__enviar");
+  botonEnviarWhatsApp.addEventListener("click", () => {
+    const carrito = leerCarrito();
+    let mensaje = "Hola, quiero hacer este pedido:\n";
+    let total = 0;
+
+    carrito.forEach((item) => {
+      total = total + item.precio * item.cantidad;
+      mensaje =
+        mensaje +
+        "- " +
+        item.cantidad +
+        " x " +
+        item.nombre +
+        " (" +
+        item.precio.toFixed(2) +
+        " € c/u)\n";
+    });
+
+    mensaje = mensaje + "Total: " + total.toFixed(2) + " €";
+
+    const url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+  });
+}

@@ -96,8 +96,7 @@
         <div class="menu-fondo"></div>
 
         <div class="header__actions">
-          <!-- PEC 5 (JS): el contador del carrito sumará productos -->
-          <button class="cart" type="button" aria-label="Carrito: 2 productos">
+          <button class="cart" type="button" aria-label="Carrito: 0 productos">
             <img
               src="img/icono-carrito.svg"
               alt=""
@@ -105,7 +104,7 @@
               height="24"
               loading="lazy"
             />
-            <span class="cart__count">2</span>
+            <span class="cart__count">0</span>
           </button>
           <a
             class="btn btn--primary header__whatsapp"
@@ -145,20 +144,41 @@
           <div class="catalogo__barra">
             <!-- PEC 5 (JS): los filtros mostrarán solo los productos de esa categoría -->
             <div class="catalogo__filtros">
-              <button class="chip-filtro chip-filtro--activo" type="button" data-categoria="todo">
+              <button
+                class="chip-filtro chip-filtro--activo"
+                type="button"
+                data-categoria="todo"
+              >
                 Todo
               </button>
-              <button class="chip-filtro" type="button" data-categoria="pulseras">Pulseras</button>
-              <button class="chip-filtro" type="button" data-categoria="madera">Madera pintada</button>
-              <button class="chip-filtro" type="button" data-categoria="chocolates">Chocolates</button>
+              <button
+                class="chip-filtro"
+                type="button"
+                data-categoria="pulseras"
+              >
+                Pulseras
+              </button>
+              <button class="chip-filtro" type="button" data-categoria="madera">
+                Madera pintada
+              </button>
+              <button
+                class="chip-filtro"
+                type="button"
+                data-categoria="chocolates"
+              >
+                Chocolates
+              </button>
             </div>
-
           </div>
 
           <p class="catalogo__contador">8 productos</p>
 
           <div class="productos__grid">
-            <article class="producto-card" data-categoria="pulseras">
+            <article
+              class="producto-card"
+              data-categoria="pulseras"
+              data-precio="15"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -189,7 +209,11 @@
               </div>
             </article>
 
-            <article class="producto-card" data-categoria="pulseras">
+            <article
+              class="producto-card"
+              data-categoria="pulseras"
+              data-precio="12"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -220,7 +244,11 @@
               </div>
             </article>
 
-            <article class="producto-card" data-categoria="pulseras">
+            <article
+              class="producto-card"
+              data-categoria="pulseras"
+              data-precio="14"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -251,7 +279,11 @@
               </div>
             </article>
 
-            <article class="producto-card" data-categoria="pulseras">
+            <article
+              class="producto-card"
+              data-categoria="pulseras"
+              data-precio="13"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -285,7 +317,11 @@
               </div>
             </article>
 
-            <article class="producto-card" data-categoria="madera">
+            <article
+              class="producto-card"
+              data-categoria="madera"
+              data-precio="10"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -316,7 +352,11 @@
               </div>
             </article>
 
-            <article class="producto-card" data-categoria="madera">
+            <article
+              class="producto-card"
+              data-categoria="madera"
+              data-precio="14"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -347,7 +387,11 @@
               </div>
             </article>
 
-            <article class="producto-card" data-categoria="madera">
+            <article
+              class="producto-card"
+              data-categoria="madera"
+              data-precio="16"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -378,7 +422,11 @@
               </div>
             </article>
 
-            <article class="producto-card" data-categoria="chocolates">
+            <article
+              class="producto-card"
+              data-categoria="chocolates"
+              data-precio="8"
+            >
               <div class="producto-card__foto">
                 <img
                   class="producto-card__imagen"
@@ -649,5 +697,20 @@
     </footer>
 
     <script src="js/main.js" defer></script>
+    <dialog class="carrito" id="carrito">
+      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">
+        ✕
+      </button>
+      <h2 class="carrito__titulo">Tu cesta</h2>
+      <ul class="carrito__lista"></ul>
+      <p class="carrito__vacio">Tu cesta está vacía.</p>
+      <div class="carrito__total-fila">
+        <span>Total</span>
+        <span class="carrito__total">0,00 €</span>
+      </div>
+      <button class="carrito__enviar" type="button">
+        Enviar pedido por WhatsApp
+      </button>
+    </dialog>
   </body>
 </html>
