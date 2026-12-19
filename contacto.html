@@ -1,57 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ViLu · Contacto — Escríbenos por WhatsApp</title>
+    <meta
+      name="description"
+      content="Contacta con ViLu en Sevilla: pulseras, madera pintada y chocolates hechos a mano."
+    />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ViLu · Contacto — Escríbenos por WhatsApp</title>
-  <meta name="description" content="Contacta con ViLu en Sevilla: pulseras, madera pintada y chocolates hechos a mano.">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ViLu" />
+    <meta property="og:locale" content="es_ES" />
+    <meta
+      property="og:url"
+      content="https://tiendas-vilu.creatuapp.es/contacto.html"
+    />
+    <meta
+      property="og:title"
+      content="ViLu · Contacto — Escríbenos por WhatsApp"
+    />
+    <meta
+      property="og:description"
+      content="Contacta con ViLu en Sevilla: pulseras, madera pintada y chocolates hechos a mano."
+    />
+    <meta
+      property="og:image"
+      content="https://tiendas-vilu.creatuapp.es/img/logo.png"
+    />
+    <link rel="icon" href="img/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ViLu">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:url" content="https://tiendas-vilu.creatuapp.es/contacto.html">
-  <meta property="og:title" content="ViLu · Contacto — Escríbenos por WhatsApp">
-  <meta property="og:description" content="Contacta con ViLu en Sevilla: pulseras, madera pintada y chocolates hechos a mano.">
-  <meta property="og:image" content="https://tiendas-vilu.creatuapp.es/img/logo.png">
-  <link rel="icon" href="img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link
+      rel="preload"
+      href="fonts/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/fraunces.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
-  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
 
-  <link rel="stylesheet" href="css/main.css">
-</head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <a class="logo" href="index.html">
+          <img
+            class="logo__img"
+            src="img/logo.png"
+            alt=""
+            width="163"
+            height="200"
+            loading="lazy"
+          />
+          <span class="logo__text">
+            <span class="logo__name">ViLu</span>
+            <span class="logo__tagline">Hecho con amor</span>
+          </span>
+        </a>
 
-<body>
-  <header class="header">
-    <div class="container header__container">
+        <nav class="nav" id="menu-principal" aria-label="Menú principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Inicio</a></li>
+            <li><a class="nav__link" href="tienda.html">Tienda</a></li>
+            <li><a class="nav__link" href="taller.html">Taller</a></li>
+            <li>
+              <a class="nav__link" href="personalizados.html">Personalizados</a>
+            </li>
+            <li>
+              <a class="nav__link" href="nuestra-historia.html"
+                >Nuestra Historia</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav__link nav__link--active"
+                href="contacto.html"
+                aria-current="page"
+                >Contacto</a
+              >
+            </li>
+          </ul>
+        </nav>
 
-      <a class="logo" href="index.html">
-        <img class="logo__img" src="img/logo.png" alt="" width="163" height="200" loading="lazy">
-        <span class="logo__text">
-          <span class="logo__name">ViLu</span>
-          <span class="logo__tagline">Hecho con amor</span>
-        </span>
-      </a>
+        <div class="menu-fondo"></div>
 
-      <nav class="nav" id="menu-principal" aria-label="Menú principal">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Inicio</a></li>
-          <li><a class="nav__link" href="tienda.html">Tienda</a></li>
-          <li><a class="nav__link" href="taller.html">Taller</a></li>
-          <li><a class="nav__link" href="personalizados.html">Personalizados</a></li>
-          <li><a class="nav__link" href="nuestra-historia.html">Nuestra Historia</a></li>
-          <li><a class="nav__link nav__link--active" href="contacto.html" aria-current="page">Contacto</a></li>
-        </ul>
-      </nav>
-
-      <div class="menu-fondo"></div>
-
-      <div class="header__actions">        <button class="cart" type="button" aria-label="Carrito: 0 productos">
-          <img src="img/icono-carrito.svg" alt="" width="24" height="24" loading="lazy">
-          <span class="cart__count">0</span>
-        </button>
+        <div class="header__actions">
+          <button class="cart" type="button" aria-label="Carrito: 0 productos">
+            <img
+              src="img/icono-carrito.svg"
+              alt=""
+              width="24"
+              height="24"
+              loading="lazy"
+            />
+            <span class="cart__count">0</span>
+          </button>
           <a
             class="btn btn--primary header__whatsapp"
             href="https://wa.me/34670526950"
@@ -69,255 +121,417 @@
             <span class="menu-boton__linea"></span>
           </button>
         </div>
-
-    </div>
-  </header>
-
-  <main>
-
-    <section class="cabecera-pagina">
-      <div class="container cabecera-pagina__container">
-        <p class="cabecera-pagina__eyebrow">Contacto</p>
-        <h1 class="cabecera-pagina__titulo">Hablemos de tu pedido</h1>
-        <p class="cabecera-pagina__descripcion">Cuéntanos qué necesitas y te respondemos lo antes posible.</p>
       </div>
-    </section>
+    </header>
 
-    <section class="contacto">
-      <div class="container contacto__grid">
+    <main>
+      <section class="cabecera-pagina">
+        <div class="container cabecera-pagina__container">
+          <p class="cabecera-pagina__eyebrow">Contacto</p>
+          <h1 class="cabecera-pagina__titulo">Hablemos de tu pedido</h1>
+          <p class="cabecera-pagina__descripcion">
+            Cuéntanos qué necesitas y te respondemos lo antes posible.
+          </p>
+        </div>
+      </section>
 
-        <form class="formulario-contacto" action="#" method="post">
-          <h2 class="formulario-contacto__titulo">Escríbenos</h2>
+      <section class="contacto">
+        <div class="container contacto__grid">
+          <form class="formulario-contacto" action="#" method="post">
+            <h2 class="formulario-contacto__titulo">Escríbenos</h2>
 
-          <div class="formulario-contacto__fila">
+            <div class="formulario-contacto__fila">
+              <div class="campo">
+                <label class="campo__etiqueta" for="nombre">Nombre</label>
+                <input
+                  class="campo__input"
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Tu nombre"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="email">Email</label>
+                <input
+                  class="campo__input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  required
+                />
+              </div>
+            </div>
+
             <div class="campo">
-              <label class="campo__etiqueta" for="nombre">Nombre</label>
-              <input class="campo__input" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+              <label class="campo__etiqueta" for="interes"
+                >¿Qué te interesa?</label
+              >
+              <select class="campo__input" id="interes" name="interes">
+                <option>Un pedido personalizado</option>
+                <option>Un producto de la tienda</option>
+                <option>Otra consulta</option>
+              </select>
             </div>
+
             <div class="campo">
-              <label class="campo__etiqueta" for="email">Email</label>
-              <input class="campo__input" type="email" id="email" name="email" placeholder="tu@correo.com" required>
+              <label class="campo__etiqueta" for="mensaje">Mensaje</label>
+              <textarea
+                class="campo__input campo__input--textarea"
+                id="mensaje"
+                name="mensaje"
+                placeholder="Cuéntanos tu idea"
+                required
+              ></textarea>
             </div>
-          </div>
 
-          <div class="campo">
-            <label class="campo__etiqueta" for="interes">¿Qué te interesa?</label>
-            <select class="campo__input" id="interes" name="interes">
-              <option>Un pedido personalizado</option>
-              <option>Un producto de la tienda</option>
-              <option>Otra consulta</option>
-            </select>
-          </div>
+            <!--  validaremos los campos y enviaremos el formulario -->
 
-          <div class="campo">
-            <label class="campo__etiqueta" for="mensaje">Mensaje</label>
-            <textarea class="campo__input campo__input--textarea" id="mensaje" name="mensaje"
-              placeholder="Cuéntanos tu idea" required></textarea>
-          </div>
-
-          <!-- PEC 5 (JS): validaremos los campos y enviaremos el formulario -->
-          <button class="btn btn--primary" type="submit">
-            Enviar mensaje
-            <img src="img/icono-flecha.svg" alt="" width="20" height="20" loading="lazy">
-          </button>
-        </form>
-
-        <div class="datos-contacto">
-
-          <div class="tarjeta-contacto">
-            <span class="tarjeta-contacto__icono">
-              <img src="img/icono-whatsapp-terracota.svg" alt="" width="24" height="24" loading="lazy">
-            </span>
-            <span class="tarjeta-contacto__texto">
-              <span class="tarjeta-contacto__titulo">WhatsApp</span>
-              <span class="tarjeta-contacto__descripcion">La forma más rápida de pedir</span>
-            </span>
-          </div>
-
-          <div class="tarjeta-contacto">
-            <span class="tarjeta-contacto__icono">
-              <img src="img/icono-instagram-terracota.svg" alt="" width="24" height="24" loading="lazy">
-            </span>
-            <span class="tarjeta-contacto__texto">
-              <span class="tarjeta-contacto__titulo">Instagram</span>
-              <span class="tarjeta-contacto__descripcion">@vilu.hechoconamor</span>
-            </span>
-          </div>
-
-          <div class="tarjeta-contacto">
-            <span class="tarjeta-contacto__icono">
-              <img src="img/icono-correo.svg" alt="" width="24" height="24" loading="lazy">
-            </span>
-            <span class="tarjeta-contacto__texto">
-              <span class="tarjeta-contacto__titulo">Email</span>
-              <span class="tarjeta-contacto__descripcion">hola@vilu.fashion</span>
-            </span>
-          </div>
-
-          <div class="tarjeta-contacto">
-            <span class="tarjeta-contacto__icono">
-              <img src="img/icono-ubicacion.svg" alt="" width="24" height="24" loading="lazy">
-            </span>
-            <span class="tarjeta-contacto__texto">
-              <span class="tarjeta-contacto__titulo">Sevilla, España</span>
-              <span class="tarjeta-contacto__descripcion">Entregas a mano y envíos</span>
-            </span>
-          </div>
-
-          <div class="tarjeta-contacto">
-            <span class="tarjeta-contacto__icono">
-              <img src="img/icono-reloj.svg" alt="" width="24" height="24" loading="lazy">
-            </span>
-            <span class="tarjeta-contacto__texto">
-              <span class="tarjeta-contacto__titulo">Horario</span>
-              <span class="tarjeta-contacto__descripcion">Lunes a sábado, de 10:00 a 20:00</span>
-            </span>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="preguntas" id="preguntas">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-heading__eyebrow">Preguntas frecuentes</p>
-          <h2 class="section-heading__title">Resolvemos tus dudas</h2>
-        </div>
-
-        <details class="pregunta">
-          <summary class="pregunta__resumen">
-            ¿Cuánto tarda un pedido?
-            <span class="pregunta__icono" aria-hidden="true">+</span>
-          </summary>
-          <p class="pregunta__respuesta">Los productos en stock salen en 2 o 3 días. Los personalizados tardan entre 5 y
-            7 días.</p>
-        </details>
-
-        <details class="pregunta">
-          <summary class="pregunta__resumen">
-            ¿Hacéis envíos fuera de Sevilla?
-            <span class="pregunta__icono" aria-hidden="true">+</span>
-          </summary>
-          <p class="pregunta__respuesta">Sí, enviamos a toda España. Dentro de Sevilla también puedes recoger tu pedido
-            en persona.</p>
-        </details>
-
-        <details class="pregunta">
-          <summary class="pregunta__resumen">
-            ¿Cómo se paga?
-            <span class="pregunta__icono" aria-hidden="true">+</span>
-          </summary>
-          <p class="pregunta__respuesta">Aceptamos Bizum o efectivo al recoger el pedido.</p>
-        </details>
-
-        <details class="pregunta">
-          <summary class="pregunta__resumen">
-            ¿Puedo pedir una pulsera con un nombre?
-            <span class="pregunta__icono" aria-hidden="true">+</span>
-          </summary>
-          <p class="pregunta__respuesta">Claro, escríbenos por WhatsApp con el nombre o las iniciales que quieras y te
-            la preparamos.</p>
-        </details>
-
-      </div>
-    </section>
-
-    <section class="banner-personalizados">
-      <div class="container">
-        <div class="banner-cta">
-          <div class="banner-cta__texto">
-            <p class="banner-cta__etiqueta">Personalizados</p>
-            <h2 class="banner-cta__titulo">¿Quieres un regalo único? Lo hacemos con su nombre</h2>
-            <p class="banner-cta__descripcion">Pulseras con iniciales, servilleteros y soportes pintados a tu gusto.</p>
-          </div>
-          <a class="btn btn--light" href="https://wa.me/34670526950">
-            Pedir por WhatsApp
-            <img src="img/icono-flecha-terracota.svg" alt="" width="20" height="20" loading="lazy">
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-
-      <div class="footer__columns">
-
-        <div>
-          <a class="logo logo--light" href="index.html">
-            <img class="logo__img" src="img/logo.png" alt="" width="163" height="200" loading="lazy">
-            <span class="logo__text">
-              <span class="logo__name">ViLu</span>
-              <span class="logo__tagline logo__tagline--light">Hecho con amor</span>
-            </span>
-          </a>
-          <p class="footer__text">Pulseras, madera pintada y chocolates hechos a mano por dos hermanas emprendedoras en
-            Sevilla.</p>
-          <ul class="social">
-            <li><a class="social__link" href="https://www.instagram.com/vilu.hechoconamor"
-                aria-label="Instagram de ViLu"><img src="img/icono-instagram.svg" alt="" width="22" height="22" loading="lazy"></a>
-            </li>
-            <li><a class="social__link" href="https://www.tiktok.com/@vilu.hechoconamor"
-                aria-label="TikTok de ViLu"><img src="img/icono-tiktok.svg" alt="" width="22" height="22" loading="lazy"></a></li>
-            <li><a class="social__link" href="https://wa.me/34670526950" aria-label="WhatsApp de ViLu"><img
-                  src="img/icono-whatsapp.svg" alt="" width="22" height="22" loading="lazy"></a></li>
-          </ul>
-        </div>
-
-        <nav aria-label="Explora">
-          <h2 class="footer__title">Explora</h2>
-          <ul class="footer__list">
-            <li><a class="footer__link" href="index.html">Inicio</a></li>
-            <li><a class="footer__link" href="tienda.html">Tienda</a></li>
-            <li><a class="footer__link" href="taller.html">Taller</a></li>
-            <li><a class="footer__link" href="personalizados.html">Personalizados</a></li>
-            <li><a class="footer__link" href="nuestra-historia.html">Nuestra Historia</a></li>
-            <li><a class="footer__link" href="contacto.html">Contacto</a></li>
-          </ul>
-        </nav>
-
-        <div>
-          <h2 class="footer__title">Ayuda</h2>
-          <ul class="footer__list">
-            <li><a class="footer__link" href="contacto.html">Envíos y entregas</a></li>
-            <li><a class="footer__link" href="personalizados.html">Pedidos personalizados</a></li>
-            <li><a class="footer__link" href="contacto.html#preguntas">Preguntas frecuentes</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="footer__title">Novedades</h2>
-          <!-- PEC 5 (JS): validar correo -->
-          <form class="newsletter" action="#" method="post">
-            <label class="newsletter__label" for="newsletter-email">Recibe las nuevas colecciones en tu correo.</label>
-            <div class="newsletter__box">
-              <input class="newsletter__input" type="email" id="newsletter-email" name="email" placeholder="Tu correo"
-                required>
-              <button class="btn btn--primary" type="submit">Suscribirme</button>
-            </div>
+            <p class="formulario-contacto__mensaje"></p>
+            <button class="btn btn--primary" type="submit">
+              Enviar mensaje
+              <img
+                src="img/icono-flecha.svg"
+                alt=""
+                width="20"
+                height="20"
+                loading="lazy"
+              />
+            </button>
           </form>
+
+          <div class="datos-contacto">
+            <div class="tarjeta-contacto">
+              <span class="tarjeta-contacto__icono">
+                <img
+                  src="img/icono-whatsapp-terracota.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                />
+              </span>
+              <span class="tarjeta-contacto__texto">
+                <span class="tarjeta-contacto__titulo">WhatsApp</span>
+                <span class="tarjeta-contacto__descripcion"
+                  >La forma más rápida de pedir</span
+                >
+              </span>
+            </div>
+
+            <div class="tarjeta-contacto">
+              <span class="tarjeta-contacto__icono">
+                <img
+                  src="img/icono-instagram-terracota.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                />
+              </span>
+              <span class="tarjeta-contacto__texto">
+                <span class="tarjeta-contacto__titulo">Instagram</span>
+                <span class="tarjeta-contacto__descripcion"
+                  >@vilu.hechoconamor</span
+                >
+              </span>
+            </div>
+
+            <div class="tarjeta-contacto">
+              <span class="tarjeta-contacto__icono">
+                <img
+                  src="img/icono-correo.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                />
+              </span>
+              <span class="tarjeta-contacto__texto">
+                <span class="tarjeta-contacto__titulo">Email</span>
+                <span class="tarjeta-contacto__descripcion"
+                  >hola@vilu.fashion</span
+                >
+              </span>
+            </div>
+
+            <div class="tarjeta-contacto">
+              <span class="tarjeta-contacto__icono">
+                <img
+                  src="img/icono-ubicacion.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                />
+              </span>
+              <span class="tarjeta-contacto__texto">
+                <span class="tarjeta-contacto__titulo">Sevilla, España</span>
+                <span class="tarjeta-contacto__descripcion"
+                  >Entregas a mano y envíos</span
+                >
+              </span>
+            </div>
+
+            <div class="tarjeta-contacto">
+              <span class="tarjeta-contacto__icono">
+                <img
+                  src="img/icono-reloj.svg"
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                />
+              </span>
+              <span class="tarjeta-contacto__texto">
+                <span class="tarjeta-contacto__titulo">Horario</span>
+                <span class="tarjeta-contacto__descripcion"
+                  >Lunes a sábado, de 10:00 a 20:00</span
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="preguntas" id="preguntas">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-heading__eyebrow">Preguntas frecuentes</p>
+            <h2 class="section-heading__title">Resolvemos tus dudas</h2>
+          </div>
+
+          <details class="pregunta">
+            <summary class="pregunta__resumen">
+              ¿Cuánto tarda un pedido?
+              <span class="pregunta__icono" aria-hidden="true">+</span>
+            </summary>
+            <p class="pregunta__respuesta">
+              Los productos en stock salen en 2 o 3 días. Los personalizados
+              tardan entre 5 y 7 días.
+            </p>
+          </details>
+
+          <details class="pregunta">
+            <summary class="pregunta__resumen">
+              ¿Hacéis envíos fuera de Sevilla?
+              <span class="pregunta__icono" aria-hidden="true">+</span>
+            </summary>
+            <p class="pregunta__respuesta">
+              Sí, enviamos a toda España. Dentro de Sevilla también puedes
+              recoger tu pedido en persona.
+            </p>
+          </details>
+
+          <details class="pregunta">
+            <summary class="pregunta__resumen">
+              ¿Cómo se paga?
+              <span class="pregunta__icono" aria-hidden="true">+</span>
+            </summary>
+            <p class="pregunta__respuesta">
+              Aceptamos Bizum o efectivo al recoger el pedido.
+            </p>
+          </details>
+
+          <details class="pregunta">
+            <summary class="pregunta__resumen">
+              ¿Puedo pedir una pulsera con un nombre?
+              <span class="pregunta__icono" aria-hidden="true">+</span>
+            </summary>
+            <p class="pregunta__respuesta">
+              Claro, escríbenos por WhatsApp con el nombre o las iniciales que
+              quieras y te la preparamos.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="banner-personalizados">
+        <div class="container">
+          <div class="banner-cta">
+            <div class="banner-cta__texto">
+              <p class="banner-cta__etiqueta">Personalizados</p>
+              <h2 class="banner-cta__titulo">
+                ¿Quieres un regalo único? Lo hacemos con su nombre
+              </h2>
+              <p class="banner-cta__descripcion">
+                Pulseras con iniciales, servilleteros y soportes pintados a tu
+                gusto.
+              </p>
+            </div>
+            <a class="btn btn--light" href="https://wa.me/34670526950">
+              Pedir por WhatsApp
+              <img
+                src="img/icono-flecha-terracota.svg"
+                alt=""
+                width="20"
+                height="20"
+                loading="lazy"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__columns">
+          <div>
+            <a class="logo logo--light" href="index.html">
+              <img
+                class="logo__img"
+                src="img/logo.png"
+                alt=""
+                width="163"
+                height="200"
+                loading="lazy"
+              />
+              <span class="logo__text">
+                <span class="logo__name">ViLu</span>
+                <span class="logo__tagline logo__tagline--light"
+                  >Hecho con amor</span
+                >
+              </span>
+            </a>
+            <p class="footer__text">
+              Pulseras, madera pintada y chocolates hechos a mano por dos
+              hermanas emprendedoras en Sevilla.
+            </p>
+            <ul class="social">
+              <li>
+                <a
+                  class="social__link"
+                  href="https://www.instagram.com/vilu.hechoconamor"
+                  aria-label="Instagram de ViLu"
+                  ><img
+                    src="img/icono-instagram.svg"
+                    alt=""
+                    width="22"
+                    height="22"
+                    loading="lazy"
+                /></a>
+              </li>
+              <li>
+                <a
+                  class="social__link"
+                  href="https://www.tiktok.com/@vilu.hechoconamor"
+                  aria-label="TikTok de ViLu"
+                  ><img
+                    src="img/icono-tiktok.svg"
+                    alt=""
+                    width="22"
+                    height="22"
+                    loading="lazy"
+                /></a>
+              </li>
+              <li>
+                <a
+                  class="social__link"
+                  href="https://wa.me/34670526950"
+                  aria-label="WhatsApp de ViLu"
+                  ><img
+                    src="img/icono-whatsapp.svg"
+                    alt=""
+                    width="22"
+                    height="22"
+                    loading="lazy"
+                /></a>
+              </li>
+            </ul>
+          </div>
+
+          <nav aria-label="Explora">
+            <h2 class="footer__title">Explora</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="index.html">Inicio</a></li>
+              <li><a class="footer__link" href="tienda.html">Tienda</a></li>
+              <li><a class="footer__link" href="taller.html">Taller</a></li>
+              <li>
+                <a class="footer__link" href="personalizados.html"
+                  >Personalizados</a
+                >
+              </li>
+              <li>
+                <a class="footer__link" href="nuestra-historia.html"
+                  >Nuestra Historia</a
+                >
+              </li>
+              <li><a class="footer__link" href="contacto.html">Contacto</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2 class="footer__title">Ayuda</h2>
+            <ul class="footer__list">
+              <li>
+                <a class="footer__link" href="contacto.html"
+                  >Envíos y entregas</a
+                >
+              </li>
+              <li>
+                <a class="footer__link" href="personalizados.html"
+                  >Pedidos personalizados</a
+                >
+              </li>
+              <li>
+                <a class="footer__link" href="contacto.html#preguntas"
+                  >Preguntas frecuentes</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer__title">Novedades</h2>
+
+            <form class="newsletter" action="#" method="post">
+              <label class="newsletter__label" for="newsletter-email"
+                >Recibe las nuevas colecciones en tu correo.</label
+              >
+              <div class="newsletter__box">
+                <input
+                  class="newsletter__input"
+                  type="email"
+                  id="newsletter-email"
+                  name="email"
+                  placeholder="Tu correo"
+                  required
+                />
+                <button class="btn btn--primary" type="submit">
+                  Suscribirme
+                </button>
+              </div>
+              <p class="newsletter__mensaje"></p>
+            </form>
+          </div>
         </div>
 
+        <div class="footer__bottom">
+          <p>© 2026 ViLu · Hecho a mano en Sevilla</p>
+          <p>
+            Made with <span aria-hidden="true">❤️</span
+            ><span class="visually-hidden"> love</span> by
+            <a
+              class="footer__link"
+              href="https://creatuapp.es"
+              target="_blank"
+              rel="noopener noreferrer"
+              >creatuapp.es</a
+            >
+          </p>
+        </div>
       </div>
+    </footer>
 
-      <div class="footer__bottom">
-        <p>© 2026 ViLu · Hecho a mano en Sevilla</p>
-        <p>Made with <span aria-hidden="true">❤️</span><span class="visually-hidden"> love</span> by <a
-            class="footer__link" href="https://creatuapp.es" target="_blank" rel="noopener noreferrer">creatuapp.es</a>
-        </p>
-
-      </div>
-
-    </div>
-  </footer>
-
-  <script src="js/main.js" defer></script>
+    <script src="js/main.js" defer></script>
 
     <dialog class="carrito" id="carrito">
-      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">✕</button>
+      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">
+        ✕
+      </button>
       <h2 class="carrito__titulo">Tu cesta</h2>
       <ul class="carrito__lista"></ul>
       <p class="carrito__vacio">Tu cesta está vacía.</p>
@@ -331,4 +545,3 @@
     </dialog>
   </body>
 </html>
-

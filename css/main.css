@@ -1589,7 +1589,35 @@ ul {
   cursor: pointer;
 }
 
-/* 29. RESPONSIVE */
+/* 29. VALIDACIÓN DE FORMULARIOS (newsletter y contacto) */
+.newsletter__mensaje {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.newsletter__mensaje--error {
+  color: var(--color-terracota);
+}
+
+.newsletter__mensaje--exito {
+  color: var(--color-salvia);
+}
+
+.formulario-contacto__mensaje {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.formulario-contacto__mensaje--error {
+  color: var(--color-terracota);
+}
+
+.formulario-contacto__mensaje--exito {
+  color: var(--color-salvia);
+  font-weight: 600;
+}
+
+/* 30. RESPONSIVE */
 @media (max-width: 1200px) {
   .footer__columns {
     grid-template-columns: repeat(2, 1fr);

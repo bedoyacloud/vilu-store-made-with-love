@@ -86,7 +86,8 @@
 
         <div class="menu-fondo"></div>
 
-        <div class="header__actions">          <button class="cart" type="button" aria-label="Carrito: 0 productos">
+        <div class="header__actions">
+          <button class="cart" type="button" aria-label="Carrito: 0 productos">
             <img
               src="img/icono-carrito.svg"
               alt=""
@@ -202,11 +203,31 @@
 
           <div class="historia-slider__controles">
             <div class="historia-slider__puntos">
-              <button class="historia-slider__punto historia-slider__punto--activo" type="button" aria-label="Ir al vídeo 1"></button>
-              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 2"></button>
-              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 3"></button>
-              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 4"></button>
-              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 5"></button>
+              <button
+                class="historia-slider__punto historia-slider__punto--activo"
+                type="button"
+                aria-label="Ir al vídeo 1"
+              ></button>
+              <button
+                class="historia-slider__punto"
+                type="button"
+                aria-label="Ir al vídeo 2"
+              ></button>
+              <button
+                class="historia-slider__punto"
+                type="button"
+                aria-label="Ir al vídeo 3"
+              ></button>
+              <button
+                class="historia-slider__punto"
+                type="button"
+                aria-label="Ir al vídeo 4"
+              ></button>
+              <button
+                class="historia-slider__punto"
+                type="button"
+                aria-label="Ir al vídeo 5"
+              ></button>
             </div>
             <p class="historia-slider__contador">1 / 5</p>
           </div>
@@ -324,7 +345,7 @@
 
           <div>
             <h2 class="footer__title">Novedades</h2>
-            <!-- PEC 5 (JS): validar correo -->
+
             <form class="newsletter" action="#" method="post">
               <label class="newsletter__label" for="newsletter-email"
                 >Recibe las nuevas colecciones en tu correo.</label
@@ -342,6 +363,7 @@
                   Suscribirme
                 </button>
               </div>
+              <p class="newsletter__mensaje"></p>
             </form>
           </div>
         </div>
@@ -364,8 +386,10 @@
     </footer>
 
     <script src="js/main.js" defer></script>
-      <dialog class="carrito" id="carrito">
-      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">✕</button>
+    <dialog class="carrito" id="carrito">
+      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">
+        ✕
+      </button>
       <h2 class="carrito__titulo">Tu cesta</h2>
       <ul class="carrito__lista"></ul>
       <p class="carrito__vacio">Tu cesta está vacía.</p>

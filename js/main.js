@@ -405,3 +405,56 @@ if (dialogoCarrito) {
     window.open(url, "_blank");
   });
 }
+
+/* 8. VALIDACIÓN DE NEWSLETTER Y FORMULARIO DE CONTACTO */
+const formulariosNewsletter = document.querySelectorAll(".newsletter");
+
+formulariosNewsletter.forEach((formulario) => {
+  const mensajeNewsletter = formulario.querySelector(".newsletter__mensaje");
+
+  formulario.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const email = formulario.querySelector(".newsletter__input").value.trim();
+
+    if (email === "" || email.indexOf("@") === -1) {
+      mensajeNewsletter.textContent = "Escribe un correo válido.";
+      mensajeNewsletter.className = "newsletter__mensaje newsletter__mensaje--error";
+      return;
+    }
+
+    mensajeNewsletter.textContent = "¡Gracias por suscribirte!";
+    mensajeNewsletter.className = "newsletter__mensaje newsletter__mensaje--exito";
+    formulario.reset();
+  });
+});
+
+const formularioContacto = document.querySelector(".formulario-contacto");
+
+if (formularioContacto) {
+  const mensajeContacto = formularioContacto.querySelector(".formulario-contacto__mensaje");
+
+  formularioContacto.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nombre = formularioContacto.querySelector("#nombre").value.trim();
+    const email = formularioContacto.querySelector("#email").value.trim();
+    const mensaje = formularioContacto.querySelector("#mensaje").value.trim();
+
+    if (nombre === "" || email === "" || mensaje === "") {
+      mensajeContacto.textContent = "Por favor, completa todos los campos obligatorios.";
+      mensajeContacto.className = "formulario-contacto__mensaje formulario-contacto__mensaje--error";
+      return;
+    }
+
+    if (email.indexOf("@") === -1) {
+      mensajeContacto.textContent = "Escribe un correo válido (debe contener @).";
+      mensajeContacto.className = "formulario-contacto__mensaje formulario-contacto__mensaje--error";
+      return;
+    }
+
+    mensajeContacto.textContent = "¡Gracias! Hemos recibido tu mensaje, te responderemos pronto.";
+    mensajeContacto.className = "formulario-contacto__mensaje formulario-contacto__mensaje--exito";
+    formularioContacto.reset();
+  });
+}
