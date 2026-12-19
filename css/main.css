@@ -1254,16 +1254,63 @@ ul {
   padding-block: 96px;
 }
 
+.taller-proceso__carrusel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.taller-proceso__viewport {
+  flex: 1;
+  overflow: hidden;
+}
+
 .taller-proceso__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   gap: 24px;
+  width: 100%;
+  transition: margin-left 0.4s ease;
 }
 
 .taller-proceso__item {
+  flex: 0 0 calc(33.333% - 16px);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(43, 30, 26, 0.06);
+}
+
+@media (max-width: 1023px) {
+  .taller-proceso__item {
+    flex-basis: calc(50% - 12px);
+  }
+}
+
+@media (max-width: 639px) {
+  .taller-proceso__item {
+    flex-basis: 100%;
+  }
+}
+
+.taller-proceso__flecha {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-blanco);
+  color: var(--color-cacao);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.15);
+}
+
+.taller-proceso__flecha.inactive {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .taller-proceso__video {
@@ -1555,10 +1602,6 @@ ul {
 
   .historia-videos__grid {
     grid-template-columns: 1fr;
-  }
-
-  .taller-proceso {
-    display: none;
   }
 }
 

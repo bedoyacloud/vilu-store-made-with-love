@@ -124,3 +124,67 @@ chipsFiltro.forEach((chip) => {
     }
   });
 });
+
+/* 5. CARRUSEL DE VIDEOS (proceso) · taller.html */
+const carrusel = document.querySelector(".taller-proceso__grid");
+
+if (carrusel) {
+  const videosProceso = carrusel.querySelectorAll(".taller-proceso__video");
+  const itemsProceso = carrusel.querySelectorAll(".taller-proceso__item");
+  const flechaProcesoIzq = document.querySelector(".taller-proceso__flecha--izquierda");
+  const flechaProcesoDer = document.querySelector(".taller-proceso__flecha--derecha");
+  let porPantalla = 3;
+  let indiceProceso = 0;
+
+  function calcularPorPantalla() {
+    const ancho = window.innerWidth;
+    if (ancho < 640) {
+      porPantalla = 1;
+    } else if (ancho < 1024) {
+      porPantalla = 2;
+    } else {
+      porPantalla = 3;
+    }
+  }
+
+  function moverCarrusel() {
+    const anchoItem = itemsProceso[0].offsetWidth;
+    const desplazamiento = indiceProceso * (anchoItem + 24);
+    carrusel.style.marginLeft = "-" + desplazamiento + "px";
+
+    flechaProcesoIzq.classList.toggle("inactive", indiceProceso === 0);
+    flechaProcesoDer.classList.toggle(
+      "inactive",
+      indiceProceso >= videosProceso.length - porPantalla
+    );
+  }
+
+  function pausarVideosProceso() {
+    videosProceso.forEach((video) => video.pause());
+  }
+
+  calcularPorPantalla();
+  moverCarrusel();
+
+  flechaProcesoIzq.addEventListener("click", () => {
+    if (indiceProceso > 0) {
+      indiceProceso--;
+      pausarVideosProceso();
+      moverCarrusel();
+    }
+  });
+
+  flechaProcesoDer.addEventListener("click", () => {
+    if (indiceProceso < videosProceso.length - porPantalla) {
+      indiceProceso++;
+      pausarVideosProceso();
+      moverCarrusel();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    calcularPorPantalla();
+    indiceProceso = 0;
+    moverCarrusel();
+  });
+}
