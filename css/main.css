@@ -1231,22 +1231,90 @@ ul {
   padding-block: 96px;
 }
 
-.historia-videos__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+.historia-slider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-.historia-videos__item {
+.historia-slider__viewport {
+  flex: 1;
+  max-width: 360px;
+  margin-inline: auto;
+  position: relative;
+  aspect-ratio: 9 / 16;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(43, 30, 26, 0.06);
 }
 
-.historia-videos__video {
+.historia-slider__item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.historia-slider__item--activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.historia-slider__video {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+}
+
+.historia-slider__flecha {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-blanco);
+  color: var(--color-cacao);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.15);
+}
+
+.historia-slider__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.historia-slider__puntos {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.historia-slider__punto {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-cacao);
+  opacity: 0.3;
+  cursor: pointer;
+  padding: 0;
+}
+
+.historia-slider__punto--activo {
+  opacity: 1;
+}
+
+.historia-slider__contador {
+  font-size: 0.9rem;
+  color: var(--color-cacao);
 }
 
 /* 25. VIDEOS DE PROCESO (taller) */

@@ -150,37 +150,67 @@
       <section class="historia-videos">
         <div class="container">
           <h2>Así trabajamos</h2>
-          <div class="historia-videos__grid">
-            <div class="historia-videos__item">
-              <video class="historia-videos__video" controls>
-                <source src="video/historia-4.webm" type="video/webm" />
-                <source src="video/historia-4.mp4" type="video/mp4" />
-              </video>
+
+          <div class="historia-slider">
+            <button
+              class="historia-slider__flecha historia-slider__flecha--izquierda"
+              type="button"
+              aria-label="Vídeo anterior"
+            >
+              ←
+            </button>
+
+            <div class="historia-slider__viewport">
+              <div class="historia-slider__item historia-slider__item--activo">
+                <video class="historia-slider__video" controls>
+                  <source src="video/historia-4.webm" type="video/webm" />
+                  <source src="video/historia-4.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="historia-slider__item">
+                <video class="historia-slider__video" controls>
+                  <source src="video/historia-1.webm" type="video/webm" />
+                  <source src="video/historia-1.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="historia-slider__item">
+                <video class="historia-slider__video" controls>
+                  <source src="video/historia-2.webm" type="video/webm" />
+                  <source src="video/historia-2.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="historia-slider__item">
+                <video class="historia-slider__video" controls>
+                  <source src="video/historia-3.webm" type="video/webm" />
+                  <source src="video/historia-3.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="historia-slider__item">
+                <video class="historia-slider__video" controls>
+                  <source src="video/historia-5.webm" type="video/webm" />
+                  <source src="video/historia-5.mp4" type="video/mp4" />
+                </video>
+              </div>
             </div>
-            <div class="historia-videos__item">
-              <video class="historia-videos__video" controls>
-                <source src="video/historia-1.webm" type="video/webm" />
-                <source src="video/historia-1.mp4" type="video/mp4" />
-              </video>
+
+            <button
+              class="historia-slider__flecha historia-slider__flecha--derecha"
+              type="button"
+              aria-label="Vídeo siguiente"
+            >
+              →
+            </button>
+          </div>
+
+          <div class="historia-slider__controles">
+            <div class="historia-slider__puntos">
+              <button class="historia-slider__punto historia-slider__punto--activo" type="button" aria-label="Ir al vídeo 1"></button>
+              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 2"></button>
+              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 3"></button>
+              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 4"></button>
+              <button class="historia-slider__punto" type="button" aria-label="Ir al vídeo 5"></button>
             </div>
-            <div class="historia-videos__item">
-              <video class="historia-videos__video" controls>
-                <source src="video/historia-2.webm" type="video/webm" />
-                <source src="video/historia-2.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="historia-videos__item">
-              <video class="historia-videos__video" controls>
-                <source src="video/historia-3.webm" type="video/webm" />
-                <source src="video/historia-3.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="historia-videos__item">
-              <video class="historia-videos__video" controls>
-                <source src="video/historia-5.webm" type="video/webm" />
-                <source src="video/historia-5.mp4" type="video/mp4" />
-              </video>
-            </div>
+            <p class="historia-slider__contador">1 / 5</p>
           </div>
         </div>
       </section>

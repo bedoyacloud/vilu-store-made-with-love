@@ -188,3 +188,55 @@ if (carrusel) {
     moverCarrusel();
   });
 }
+
+/* 6. SLIDER DE VÍDEOS (Nuestra Historia) · nuestra-historia.html */
+const sliderHistoria = document.querySelector(".historia-slider");
+
+if (sliderHistoria) {
+  const itemsHistoria = sliderHistoria.querySelectorAll(".historia-slider__item");
+  const videosHistoria = sliderHistoria.querySelectorAll(".historia-slider__video");
+  const flechaHistoriaIzq = sliderHistoria.querySelector(".historia-slider__flecha--izquierda");
+  const flechaHistoriaDer = sliderHistoria.querySelector(".historia-slider__flecha--derecha");
+  const puntosHistoria = document.querySelectorAll(".historia-slider__punto");
+  const contadorHistoria = document.querySelector(".historia-slider__contador");
+  let indiceHistoria = 0;
+
+  function mostrarSlideHistoria() {
+    itemsHistoria.forEach((item, index) => {
+      item.classList.toggle("historia-slider__item--activo", index === indiceHistoria);
+    });
+
+    puntosHistoria.forEach((punto, index) => {
+      punto.classList.toggle("historia-slider__punto--activo", index === indiceHistoria);
+    });
+
+    contadorHistoria.textContent = (indiceHistoria + 1) + " / " + itemsHistoria.length;
+
+    videosHistoria.forEach((video) => video.pause());
+  }
+
+  flechaHistoriaIzq.addEventListener("click", () => {
+    if (indiceHistoria === 0) {
+      indiceHistoria = itemsHistoria.length - 1;
+    } else {
+      indiceHistoria = indiceHistoria - 1;
+    }
+    mostrarSlideHistoria();
+  });
+
+  flechaHistoriaDer.addEventListener("click", () => {
+    if (indiceHistoria === itemsHistoria.length - 1) {
+      indiceHistoria = 0;
+    } else {
+      indiceHistoria = indiceHistoria + 1;
+    }
+    mostrarSlideHistoria();
+  });
+
+  puntosHistoria.forEach((punto, index) => {
+    punto.addEventListener("click", () => {
+      indiceHistoria = index;
+      mostrarSlideHistoria();
+    });
+  });
+}
