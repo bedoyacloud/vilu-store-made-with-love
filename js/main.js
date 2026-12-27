@@ -114,7 +114,8 @@ chipsFiltro.forEach((chip) => {
     let visibles = 0;
 
     productos.forEach((producto) => {
-      const coincide = categoria === "todo" || producto.dataset.categoria === categoria;
+      const coincide =
+        categoria === "todo" || producto.dataset.categoria === categoria;
       producto.style.display = coincide ? "" : "none";
       if (coincide) visibles++;
     });
@@ -131,8 +132,12 @@ const carrusel = document.querySelector(".taller-proceso__grid");
 if (carrusel) {
   const videosProceso = carrusel.querySelectorAll(".taller-proceso__video");
   const itemsProceso = carrusel.querySelectorAll(".taller-proceso__item");
-  const flechaProcesoIzq = document.querySelector(".taller-proceso__flecha--izquierda");
-  const flechaProcesoDer = document.querySelector(".taller-proceso__flecha--derecha");
+  const flechaProcesoIzq = document.querySelector(
+    ".taller-proceso__flecha--izquierda",
+  );
+  const flechaProcesoDer = document.querySelector(
+    ".taller-proceso__flecha--derecha",
+  );
   let porPantalla = 3;
   let indiceProceso = 0;
 
@@ -155,7 +160,7 @@ if (carrusel) {
     flechaProcesoIzq.classList.toggle("inactive", indiceProceso === 0);
     flechaProcesoDer.classList.toggle(
       "inactive",
-      indiceProceso >= videosProceso.length - porPantalla
+      indiceProceso >= videosProceso.length - porPantalla,
     );
   }
 
@@ -193,24 +198,39 @@ if (carrusel) {
 const sliderHistoria = document.querySelector(".historia-slider");
 
 if (sliderHistoria) {
-  const itemsHistoria = sliderHistoria.querySelectorAll(".historia-slider__item");
-  const videosHistoria = sliderHistoria.querySelectorAll(".historia-slider__video");
-  const flechaHistoriaIzq = sliderHistoria.querySelector(".historia-slider__flecha--izquierda");
-  const flechaHistoriaDer = sliderHistoria.querySelector(".historia-slider__flecha--derecha");
+  const itemsHistoria = sliderHistoria.querySelectorAll(
+    ".historia-slider__item",
+  );
+  const videosHistoria = sliderHistoria.querySelectorAll(
+    ".historia-slider__video",
+  );
+  const flechaHistoriaIzq = sliderHistoria.querySelector(
+    ".historia-slider__flecha--izquierda",
+  );
+  const flechaHistoriaDer = sliderHistoria.querySelector(
+    ".historia-slider__flecha--derecha",
+  );
   const puntosHistoria = document.querySelectorAll(".historia-slider__punto");
   const contadorHistoria = document.querySelector(".historia-slider__contador");
   let indiceHistoria = 0;
 
   function mostrarSlideHistoria() {
     itemsHistoria.forEach((item, index) => {
-      item.classList.toggle("historia-slider__item--activo", index === indiceHistoria);
+      item.classList.toggle(
+        "historia-slider__item--activo",
+        index === indiceHistoria,
+      );
     });
 
     puntosHistoria.forEach((punto, index) => {
-      punto.classList.toggle("historia-slider__punto--activo", index === indiceHistoria);
+      punto.classList.toggle(
+        "historia-slider__punto--activo",
+        index === indiceHistoria,
+      );
     });
 
-    contadorHistoria.textContent = (indiceHistoria + 1) + " / " + itemsHistoria.length;
+    contadorHistoria.textContent =
+      indiceHistoria + 1 + " / " + itemsHistoria.length;
 
     videosHistoria.forEach((video) => video.pause());
   }
@@ -281,7 +301,9 @@ tarjetasProducto.forEach((tarjeta) => {
 
   if (botonAnadir) {
     botonAnadir.addEventListener("click", () => {
-      const nombre = tarjeta.querySelector(".producto-card__nombre").textContent.trim();
+      const nombre = tarjeta
+        .querySelector(".producto-card__nombre")
+        .textContent.trim();
       const precio = Number(tarjeta.dataset.precio);
 
       const carrito = leerCarrito();
@@ -302,6 +324,22 @@ tarjetasProducto.forEach((tarjeta) => {
 /* Dialog de la cesta */
 const dialogoCarrito = document.querySelector("#carrito");
 const botonesCart = document.querySelectorAll(".cart");
+
+function cambiarCantidad(nombre, cambio) {
+  const carrito = leerCarrito();
+  const producto = carrito.find((item) => item.nombre === nombre);
+
+  producto.cantidad = producto.cantidad + cambio;
+
+  let nuevoCarrito = carrito;
+  if (producto.cantidad <= 0) {
+    nuevoCarrito = carrito.filter((item) => item.nombre !== nombre);
+  }
+
+  guardarCarrito(nuevoCarrito);
+  actualizarContadorCarrito();
+  pintarCarrito();
+}
 
 function pintarCarrito() {
   const carrito = leerCarrito();
@@ -341,7 +379,8 @@ function pintarCarrito() {
 
     const cantidadSpan = document.createElement("span");
     cantidadSpan.className = "carrito__item-cantidad";
-    cantidadSpan.textContent = item.cantidad + " x " + item.precio.toFixed(2) + " €";
+    cantidadSpan.textContent =
+      item.cantidad + " x " + item.precio.toFixed(2) + " €";
 
     infoDiv.appendChild(nombreSpan);
     infoDiv.appendChild(document.createElement("br"));
@@ -353,14 +392,42 @@ function pintarCarrito() {
     quitarBoton.textContent = "Quitar";
     quitarBoton.addEventListener("click", () => {
       const carritoActual = leerCarrito();
-      const nuevoCarrito = carritoActual.filter((unItem) => unItem.nombre !== item.nombre);
+      const nuevoCarrito = carritoActual.filter(
+        (unItem) => unItem.nombre !== item.nombre,
+      );
       guardarCarrito(nuevoCarrito);
       actualizarContadorCarrito();
       pintarCarrito();
     });
 
     li.appendChild(infoDiv);
-    li.appendChild(quitarBoton);
+    quitarBoton.setAttribute("title", "Quitar de la cesta");
+
+    const menosBoton = document.createElement("button");
+    menosBoton.className = "carrito__item-cantidad-boton";
+    menosBoton.type = "button";
+    menosBoton.textContent = "−";
+    menosBoton.setAttribute("title", "Quitar una unidad");
+    menosBoton.addEventListener("click", () => {
+      cambiarCantidad(item.nombre, -1);
+    });
+
+    const masBoton = document.createElement("button");
+    masBoton.className = "carrito__item-cantidad-boton";
+    masBoton.type = "button";
+    masBoton.textContent = "+";
+    masBoton.setAttribute("title", "Añadir una unidad");
+    masBoton.addEventListener("click", () => {
+      cambiarCantidad(item.nombre, 1);
+    });
+
+    const accionesDiv = document.createElement("div");
+    accionesDiv.className = "carrito__item-acciones";
+    accionesDiv.appendChild(menosBoton);
+    accionesDiv.appendChild(masBoton);
+    accionesDiv.appendChild(quitarBoton);
+
+    li.appendChild(accionesDiv);
     lista.appendChild(li);
   });
 
@@ -401,7 +468,11 @@ if (dialogoCarrito) {
 
     mensaje = mensaje + "Total: " + total.toFixed(2) + " €";
 
-    const url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje);
+    const url =
+      "https://wa.me/" +
+      WHATSAPP_NUMERO +
+      "?text=" +
+      encodeURIComponent(mensaje);
     window.open(url, "_blank");
   });
 }
@@ -419,12 +490,14 @@ formulariosNewsletter.forEach((formulario) => {
 
     if (email === "" || email.indexOf("@") === -1) {
       mensajeNewsletter.textContent = "Escribe un correo válido.";
-      mensajeNewsletter.className = "newsletter__mensaje newsletter__mensaje--error";
+      mensajeNewsletter.className =
+        "newsletter__mensaje newsletter__mensaje--error";
       return;
     }
 
     mensajeNewsletter.textContent = "Demostración: no se guarda ningún correo.";
-    mensajeNewsletter.className = "newsletter__mensaje newsletter__mensaje--exito";
+    mensajeNewsletter.className =
+      "newsletter__mensaje newsletter__mensaje--exito";
     formulario.reset();
   });
 });
@@ -432,7 +505,9 @@ formulariosNewsletter.forEach((formulario) => {
 const formularioContacto = document.querySelector(".formulario-contacto");
 
 if (formularioContacto) {
-  const mensajeContacto = formularioContacto.querySelector(".formulario-contacto__mensaje");
+  const mensajeContacto = formularioContacto.querySelector(
+    ".formulario-contacto__mensaje",
+  );
 
   formularioContacto.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -442,19 +517,24 @@ if (formularioContacto) {
     const mensaje = formularioContacto.querySelector("#mensaje").value.trim();
 
     if (nombre === "" || email === "" || mensaje === "") {
-      mensajeContacto.textContent = "Por favor, completa todos los campos obligatorios.";
-      mensajeContacto.className = "formulario-contacto__mensaje formulario-contacto__mensaje--error";
+      mensajeContacto.textContent =
+        "Por favor, completa todos los campos obligatorios.";
+      mensajeContacto.className =
+        "formulario-contacto__mensaje formulario-contacto__mensaje--error";
       return;
     }
 
     if (email.indexOf("@") === -1) {
-      mensajeContacto.textContent = "Escribe un correo válido (debe contener @).";
-      mensajeContacto.className = "formulario-contacto__mensaje formulario-contacto__mensaje--error";
+      mensajeContacto.textContent =
+        "Escribe un correo válido (debe contener @).";
+      mensajeContacto.className =
+        "formulario-contacto__mensaje formulario-contacto__mensaje--error";
       return;
     }
 
     mensajeContacto.textContent = "Demostración: el mensaje no se envía.";
-    mensajeContacto.className = "formulario-contacto__mensaje formulario-contacto__mensaje--exito";
+    mensajeContacto.className =
+      "formulario-contacto__mensaje formulario-contacto__mensaje--exito";
     formularioContacto.reset();
   });
 }

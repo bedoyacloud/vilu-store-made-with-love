@@ -1567,6 +1567,24 @@ ul {
   font-size: 0.85rem;
 }
 
+.carrito__item-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carrito__item-cantidad-boton {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 50%;
+  background: var(--color-blanco);
+  color: var(--color-cacao);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .carrito__vacio {
   display: none;
   color: var(--color-gris);
