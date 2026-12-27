@@ -423,7 +423,7 @@ formulariosNewsletter.forEach((formulario) => {
       return;
     }
 
-    mensajeNewsletter.textContent = "¡Gracias por suscribirte!";
+    mensajeNewsletter.textContent = "Demostración: no se guarda ningún correo.";
     mensajeNewsletter.className = "newsletter__mensaje newsletter__mensaje--exito";
     formulario.reset();
   });
@@ -453,7 +453,7 @@ if (formularioContacto) {
       return;
     }
 
-    mensajeContacto.textContent = "¡Gracias! Hemos recibido tu mensaje, te responderemos pronto.";
+    mensajeContacto.textContent = "Demostración: el mensaje no se envía.";
     mensajeContacto.className = "formulario-contacto__mensaje formulario-contacto__mensaje--exito";
     formularioContacto.reset();
   });
