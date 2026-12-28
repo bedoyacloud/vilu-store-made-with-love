@@ -882,24 +882,6 @@ ul {
   font-size: 0.875em;
 }
 
-/* 15. PÁGINAS EN CONSTRUCCIÓN (tienda, taller, personalizados, contacto) */
-.pagina-en-construccion {
-  padding: 6rem 0;
-  text-align: center;
-}
-
-.pagina-en-construccion h1 {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.pagina-en-construccion p {
-  color: var(--color-gris);
-  font-size: 1.125em;
-}
-
 /* 16. CABECERA DE PÁGINA (tienda, taller, personalizados, contacto) */
 .cabecera-pagina {
   padding: 4.5rem 0 3.5rem;
@@ -1812,9 +1794,6 @@ ul {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .historia-videos__grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 480px) {
