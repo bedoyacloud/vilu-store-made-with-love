@@ -87,7 +87,7 @@
         <div class="menu-fondo"></div>
 
         <div class="header__actions">
-          <button class="cart" type="button" aria-label="Carrito: 0 productos">
+          <button class="cart" type="button" aria-label="Carrito: 0 productos" title="Ver mi cesta">
             <img
               src="img/icono-carrito.svg"
               alt=""
@@ -105,7 +105,7 @@
           <button
             class="menu-boton"
             type="button"
-            aria-label="Menú"
+            aria-label="Menú" title="Abrir menú"
             aria-controls="menu-principal"
             aria-expanded="false"
           >
@@ -154,7 +154,7 @@
             <button
               class="historia-slider__flecha historia-slider__flecha--izquierda"
               type="button"
-              aria-label="Vídeo anterior"
+              aria-label="Vídeo anterior" title="Vídeo anterior"
             >
               ←
             </button>
@@ -195,7 +195,7 @@
             <button
               class="historia-slider__flecha historia-slider__flecha--derecha"
               type="button"
-              aria-label="Vídeo siguiente"
+              aria-label="Vídeo siguiente" title="Vídeo siguiente"
             >
               →
             </button>
@@ -206,27 +206,27 @@
               <button
                 class="historia-slider__punto historia-slider__punto--activo"
                 type="button"
-                aria-label="Ir al vídeo 1"
+                title="Ir al vídeo" aria-label="Ir al vídeo 1"
               ></button>
               <button
                 class="historia-slider__punto"
                 type="button"
-                aria-label="Ir al vídeo 2"
+                title="Ir al vídeo" aria-label="Ir al vídeo 2"
               ></button>
               <button
                 class="historia-slider__punto"
                 type="button"
-                aria-label="Ir al vídeo 3"
+                title="Ir al vídeo" aria-label="Ir al vídeo 3"
               ></button>
               <button
                 class="historia-slider__punto"
                 type="button"
-                aria-label="Ir al vídeo 4"
+                title="Ir al vídeo" aria-label="Ir al vídeo 4"
               ></button>
               <button
                 class="historia-slider__punto"
                 type="button"
-                aria-label="Ir al vídeo 5"
+                title="Ir al vídeo" aria-label="Ir al vídeo 5"
               ></button>
             </div>
             <p class="historia-slider__contador">1 / 5</p>
@@ -359,7 +359,7 @@
                   placeholder="Tu correo"
                   required
                 />
-                <button class="btn btn--primary" type="submit">
+                <button class="btn btn--primary" type="submit" title="Enviar formulario">
                   Suscribirme
                 </button>
               </div>
@@ -387,7 +387,7 @@
 
     <script src="js/main.js" defer></script>
     <dialog class="carrito" id="carrito">
-      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">
+      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito" title="Cerrar carrito">
         ✕
       </button>
       <h2 class="carrito__titulo">Tu cesta</h2>
@@ -397,7 +397,7 @@
         <span>Total</span>
         <span class="carrito__total">0,00 €</span>
       </div>
-      <button class="carrito__enviar" type="button">
+      <button class="carrito__enviar" type="button" title="Enviar pedido por WhatsApp">
         Enviar pedido por WhatsApp
       </button>
     </dialog>

@@ -94,7 +94,7 @@
         <div class="menu-fondo"></div>
 
         <div class="header__actions">
-          <button class="cart" type="button" aria-label="Carrito: 0 productos">
+          <button class="cart" type="button" aria-label="Carrito: 0 productos" title="Ver mi cesta">
             <img
               src="img/icono-carrito.svg"
               alt=""
@@ -112,7 +112,7 @@
           <button
             class="menu-boton"
             type="button"
-            aria-label="Menú"
+            aria-label="Menú" title="Abrir menú"
             aria-controls="menu-principal"
             aria-expanded="false"
           >
@@ -190,7 +190,7 @@
             <!--  validaremos los campos y enviaremos el formulario -->
 
             <p class="formulario-contacto__mensaje"></p>
-            <button class="btn btn--primary" type="submit">
+            <button class="btn btn--primary" type="submit" title="Enviar formulario">
               Enviar mensaje
               <img
                 src="img/icono-flecha.svg"
@@ -500,7 +500,7 @@
                   placeholder="Tu correo"
                   required
                 />
-                <button class="btn btn--primary" type="submit">
+                <button class="btn btn--primary" type="submit" title="Enviar formulario">
                   Suscribirme
                 </button>
               </div>
@@ -529,7 +529,7 @@
     <script src="js/main.js" defer></script>
 
     <dialog class="carrito" id="carrito">
-      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">
+      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito" title="Cerrar carrito">
         ✕
       </button>
       <h2 class="carrito__titulo">Tu cesta</h2>
@@ -539,7 +539,7 @@
         <span>Total</span>
         <span class="carrito__total">0,00 €</span>
       </div>
-      <button class="carrito__enviar" type="button">
+      <button class="carrito__enviar" type="button" title="Enviar pedido por WhatsApp">
         Enviar pedido por WhatsApp
       </button>
     </dialog>

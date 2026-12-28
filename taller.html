@@ -94,7 +94,7 @@
         <div class="menu-fondo"></div>
 
         <div class="header__actions">
-          <button class="cart" type="button" aria-label="Carrito: 0 productos">
+          <button class="cart" type="button" aria-label="Carrito: 0 productos" title="Ver mi cesta">
             <img
               src="img/icono-carrito.svg"
               alt=""
@@ -112,7 +112,7 @@
           <button
             class="menu-boton"
             type="button"
-            aria-label="Menú"
+            aria-label="Menú" title="Abrir menú"
             aria-controls="menu-principal"
             aria-expanded="false"
           >
@@ -232,7 +232,7 @@
             <button
               class="taller-proceso__flecha taller-proceso__flecha--izquierda"
               type="button"
-              aria-label="Vídeo anterior"
+              aria-label="Vídeo anterior" title="Vídeo anterior"
             >
               ←
             </button>
@@ -281,7 +281,7 @@
             <button
               class="taller-proceso__flecha taller-proceso__flecha--derecha"
               type="button"
-              aria-label="Vídeo siguiente"
+              aria-label="Vídeo siguiente" title="Vídeo siguiente"
             >
               →
             </button>
@@ -298,7 +298,7 @@
 
           <div class="galeria__grid">
             <div class="galeria__foto">
-              <button class="galeria__boton" type="button">
+              <button class="galeria__boton" type="button" title="Ampliar foto">
                 <img
                   class="galeria__imagen"
                   src="img/taller/taller-madre-hija.jpg"
@@ -308,7 +308,7 @@
               </button>
             </div>
             <div class="galeria__foto">
-              <button class="galeria__boton" type="button">
+              <button class="galeria__boton" type="button" title="Ampliar foto">
                 <img
                   class="galeria__imagen"
                   src="img/taller/taller-tejiendo.jpg"
@@ -318,7 +318,7 @@
               </button>
             </div>
             <div class="galeria__foto">
-              <button class="galeria__boton" type="button">
+              <button class="galeria__boton" type="button" title="Ampliar foto">
                 <img
                   class="galeria__imagen"
                   src="img/pulseras/pulsera-colores-2.jpg"
@@ -328,7 +328,7 @@
               </button>
             </div>
             <div class="galeria__foto">
-              <button class="galeria__boton" type="button">
+              <button class="galeria__boton" type="button" title="Ampliar foto">
                 <img
                   class="galeria__imagen"
                   src="img/pulseras/pulsera-colores-3.jpg"
@@ -338,7 +338,7 @@
               </button>
             </div>
             <div class="galeria__foto">
-              <button class="galeria__boton" type="button">
+              <button class="galeria__boton" type="button" title="Ampliar foto">
                 <img
                   class="galeria__imagen"
                   src="img/madera/organizador-costura-abierto.jpg"
@@ -348,7 +348,7 @@
               </button>
             </div>
             <div class="galeria__foto">
-              <button class="galeria__boton" type="button">
+              <button class="galeria__boton" type="button" title="Ampliar foto">
                 <img
                   class="galeria__imagen"
                   src="img/madera/organizador-costura-tapa.jpg"
@@ -389,13 +389,13 @@
       </section>
 
       <dialog class="lightbox" id="lightbox">
-        <button class="lightbox__cerrar" type="button" aria-label="Cerrar">
+        <button class="lightbox__cerrar" type="button" aria-label="Cerrar" title="Cerrar">
           ✕
         </button>
         <button
           class="lightbox__flecha lightbox__flecha--izquierda"
           type="button"
-          aria-label="Foto anterior"
+          aria-label="Foto anterior" title="Foto anterior"
         >
           ←
         </button>
@@ -403,7 +403,7 @@
         <button
           class="lightbox__flecha lightbox__flecha--derecha"
           type="button"
-          aria-label="Foto siguiente"
+          aria-label="Foto siguiente" title="Foto siguiente"
         >
           →
         </button>
@@ -534,7 +534,7 @@
                   placeholder="Tu correo"
                   required
                 />
-                <button class="btn btn--primary" type="submit">
+                <button class="btn btn--primary" type="submit" title="Enviar formulario">
                   Suscribirme
                 </button>
               </div>
@@ -562,7 +562,7 @@
 
     <script src="js/main.js" defer></script>
     <dialog class="carrito" id="carrito">
-      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito">
+      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito" title="Cerrar carrito">
         ✕
       </button>
       <h2 class="carrito__titulo">Tu cesta</h2>
@@ -572,7 +572,7 @@
         <span>Total</span>
         <span class="carrito__total">0,00 €</span>
       </div>
-      <button class="carrito__enviar" type="button">
+      <button class="carrito__enviar" type="button" title="Enviar pedido por WhatsApp">
         Enviar pedido por WhatsApp
       </button>
     </dialog>
