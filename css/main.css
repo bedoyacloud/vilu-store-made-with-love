@@ -64,6 +64,10 @@ picture {
   display: contents;
 }
 
+source {
+  display: none;
+}
+
 ul {
   list-style: none;
 }
