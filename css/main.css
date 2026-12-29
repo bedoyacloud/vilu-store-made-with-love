@@ -60,6 +60,10 @@ img {
   max-width: 100%;
 }
 
+picture {
+  display: contents;
+}
+
 ul {
   list-style: none;
 }
