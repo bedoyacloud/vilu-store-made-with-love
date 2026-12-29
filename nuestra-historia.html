@@ -50,14 +50,19 @@
     <header class="header">
       <div class="container header__container">
         <a class="logo" href="index.html" title="Ir a Inicio">
-          <img
-            class="logo__img"
-            src="img/logo.png"
-            alt=""
-            width="163"
-            height="200"
-            loading="lazy"
-          />
+          <picture>
+            <source media="(max-width: 600px)" srcset="img/logo-movil.webp" type="image/webp" />
+            <source media="(max-width: 600px)" srcset="img/logo-movil.png" />
+            <source srcset="img/logo.webp" type="image/webp" />
+            <img
+              class="logo__img"
+              src="img/logo.png"
+              alt=""
+              width="163"
+              height="200"
+              loading="lazy"
+            />
+          </picture>
           <span class="logo__text">
             <span class="logo__name">ViLu</span>
             <span class="logo__tagline">Hecho con amor</span>
@@ -240,14 +245,19 @@
         <div class="footer__columns">
           <div>
             <a class="logo logo--light" href="index.html" title="Ir a Inicio">
-              <img
-                class="logo__img"
-                src="img/logo.png"
-                alt=""
-                width="163"
-                height="200"
-                loading="lazy"
-              />
+              <picture>
+                <source media="(max-width: 600px)" srcset="img/logo-movil.webp" type="image/webp" />
+                <source media="(max-width: 600px)" srcset="img/logo-movil.png" />
+                <source srcset="img/logo.webp" type="image/webp" />
+                <img
+                  class="logo__img"
+                  src="img/logo.png"
+                  alt=""
+                  width="163"
+                  height="200"
+                  loading="lazy"
+                />
+              </picture>
               <span class="logo__text">
                 <span class="logo__name">ViLu</span>
                 <span class="logo__tagline logo__tagline--light"
