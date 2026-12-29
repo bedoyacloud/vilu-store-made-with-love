@@ -52,14 +52,23 @@
     <header class="header">
       <div class="container header__container">
         <a class="logo" href="index.html" title="Ir a Inicio">
-          <img
-            class="logo__img"
-            src="img/logo.png"
-            alt=""
-            width="163"
-            height="200"
-            loading="lazy"
-          />
+          <picture>
+            <source
+              media="(max-width: 600px)"
+              srcset="img/logo-movil.webp"
+              type="image/webp"
+            />
+            <source media="(max-width: 600px)" srcset="img/logo-movil.png" />
+            <source srcset="img/logo.webp" type="image/webp" />
+            <img
+              class="logo__img"
+              src="img/logo.png"
+              alt=""
+              width="163"
+              height="200"
+              loading="lazy"
+            />
+          </picture>
           <span class="logo__text">
             <span class="logo__name">ViLu</span>
             <span class="logo__tagline">Hecho con amor</span>
@@ -71,29 +80,55 @@
             <li>
               <a
                 class="nav__link nav__link--active"
-                href="index.html" title="Ir a Inicio"
+                href="index.html"
+                title="Ir a Inicio"
                 aria-current="page"
                 >Inicio</a
               >
             </li>
-            <li><a class="nav__link" href="tienda.html" title="Ir a la tienda">Tienda</a></li>
-            <li><a class="nav__link" href="taller.html" title="Ir al taller">Taller</a></li>
             <li>
-              <a class="nav__link" href="personalizados.html" title="Ir a pedidos personalizados">Personalizados</a>
+              <a class="nav__link" href="tienda.html" title="Ir a la tienda"
+                >Tienda</a
+              >
             </li>
             <li>
-              <a class="nav__link" href="nuestra-historia.html" title="Ir a Nuestra Historia"
+              <a class="nav__link" href="taller.html" title="Ir al taller"
+                >Taller</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav__link"
+                href="personalizados.html"
+                title="Ir a pedidos personalizados"
+                >Personalizados</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav__link"
+                href="nuestra-historia.html"
+                title="Ir a Nuestra Historia"
                 >Nuestra Historia</a
               >
             </li>
-            <li><a class="nav__link" href="contacto.html" title="Ir a contacto">Contacto</a></li>
+            <li>
+              <a class="nav__link" href="contacto.html" title="Ir a contacto"
+                >Contacto</a
+              >
+            </li>
           </ul>
         </nav>
 
         <div class="menu-fondo"></div>
 
         <div class="header__actions">
-          <button class="cart" type="button" aria-label="Carrito: 0 productos" title="Ver mi cesta">
+          <button
+            class="cart"
+            type="button"
+            aria-label="Carrito: 0 productos"
+            title="Ver mi cesta"
+          >
             <img
               src="img/icono-carrito.svg"
               alt=""
@@ -105,13 +140,17 @@
           </button>
           <a
             class="btn btn--primary header__whatsapp"
-            href="https://wa.me/34670526950" target="_blank" rel="noreferrer" title="Escribir a ViLu por WhatsApp"
+            href="https://wa.me/34670526950"
+            target="_blank"
+            rel="noreferrer"
+            title="Escribir a ViLu por WhatsApp"
             >Pedir por WhatsApp</a
           >
           <button
             class="menu-boton"
             type="button"
-            aria-label="Menú" title="Abrir menú"
+            aria-label="Menú"
+            title="Abrir menú"
             aria-controls="menu-principal"
             aria-expanded="false"
           >
@@ -135,7 +174,11 @@
             </p>
 
             <div class="hero__actions">
-              <a class="btn btn--primary" href="tienda.html" title="Ir a la tienda">
+              <a
+                class="btn btn--primary"
+                href="tienda.html"
+                title="Ir a la tienda"
+              >
                 Ver la tienda
                 <img
                   src="img/icono-flecha.svg"
@@ -145,7 +188,10 @@
                   loading="lazy"
                 />
               </a>
-              <a class="btn btn--secondary" href="personalizados.html" title="Ir a pedidos personalizados"
+              <a
+                class="btn btn--secondary"
+                href="personalizados.html"
+                title="Ir a pedidos personalizados"
                 >Encargar uno personalizado</a
               >
             </div>
@@ -153,12 +199,24 @@
 
           <div class="hero__media">
             <div class="hero__media-placeholder">
-              <img
-                class="hero__imagen"
-                src="img/pulseras-mesa.jpg"
-                alt="Pulseras, madera pintada y chocolates hechos a mano por ViLu"
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  media="(max-width: 600px)"
+                  srcset="img/pulseras-mesa-movil.webp"
+                  type="image/webp"
+                />
+                <source
+                  media="(max-width: 600px)"
+                  srcset="img/pulseras-mesa-movil.jpg"
+                />
+                <source srcset="img/pulseras-mesa.webp" type="image/webp" />
+                <img
+                  class="hero__imagen"
+                  src="img/pulseras-mesa.jpg"
+                  alt="Pulseras, madera pintada y chocolates hechos a mano por ViLu"
+                  loading="lazy"
+                />
+              </picture>
             </div>
 
             <div class="hero__badge">
@@ -192,19 +250,38 @@
           <div class="categorias__grid">
             <article class="categoria-card">
               <div class="categoria-card__foto">
-                <img
-                  class="categoria-card__imagen"
-                  src="img/pulsera-roja-dorada.jpg"
-                  alt="Pulsera de cuentas tejida a mano"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pulsera-roja-dorada-movil.webp"
+                    type="image/webp"
+                  />
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pulsera-roja-dorada-movil.jpg"
+                  />
+                  <source
+                    srcset="img/pulsera-roja-dorada.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    class="categoria-card__imagen"
+                    src="img/pulsera-roja-dorada.jpg"
+                    alt="Pulsera de cuentas tejida a mano"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <div class="categoria-card__texto">
                 <h3 class="categoria-card__titulo">Pulseras</h3>
                 <p class="categoria-card__descripcion">
                   Tejidas a mano con hilos y mostacillas.
                 </p>
-                <a class="categoria-card__enlace" href="tienda.html" title="Ir a la tienda">
+                <a
+                  class="categoria-card__enlace"
+                  href="tienda.html"
+                  title="Ir a la tienda"
+                >
                   Ver productos
                   <img
                     src="img/icono-flecha-terracota.svg"
@@ -219,19 +296,35 @@
 
             <article class="categoria-card">
               <div class="categoria-card__foto">
-                <img
-                  class="categoria-card__imagen"
-                  src="img/pincel-madera.jpg"
-                  alt="Pincel pintando una pieza de madera a mano"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pincel-madera-movil.webp"
+                    type="image/webp"
+                  />
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pincel-madera-movil.jpg"
+                  />
+                  <source srcset="img/pincel-madera.webp" type="image/webp" />
+                  <img
+                    class="categoria-card__imagen"
+                    src="img/pincel-madera.jpg"
+                    alt="Pincel pintando una pieza de madera a mano"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <div class="categoria-card__texto">
                 <h3 class="categoria-card__titulo">Madera pintada</h3>
                 <p class="categoria-card__descripcion">
                   Servilleteros, soportes de móvil y casitas para huevos.
                 </p>
-                <a class="categoria-card__enlace" href="tienda.html" title="Ir a la tienda">
+                <a
+                  class="categoria-card__enlace"
+                  href="tienda.html"
+                  title="Ir a la tienda"
+                >
                   Ver productos
                   <img
                     src="img/icono-flecha-terracota.svg"
@@ -246,19 +339,35 @@
 
             <article class="categoria-card">
               <div class="categoria-card__foto">
-                <img
-                  class="categoria-card__imagen"
-                  src="img/caja-bombones.jpg"
-                  alt="Caja de bombones artesanales"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/caja-bombones-movil.webp"
+                    type="image/webp"
+                  />
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/caja-bombones-movil.jpg"
+                  />
+                  <source srcset="img/caja-bombones.webp" type="image/webp" />
+                  <img
+                    class="categoria-card__imagen"
+                    src="img/caja-bombones.jpg"
+                    alt="Caja de bombones artesanales"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <div class="categoria-card__texto">
                 <h3 class="categoria-card__titulo">Chocolates</h3>
                 <p class="categoria-card__descripcion">
                   Cajas de chocolates para regalar en ocasiones especiales.
                 </p>
-                <a class="categoria-card__enlace" href="tienda.html" title="Ir a la tienda">
+                <a
+                  class="categoria-card__enlace"
+                  href="tienda.html"
+                  title="Ir a la tienda"
+                >
                   Ver productos
                   <img
                     src="img/icono-flecha-terracota.svg"
@@ -281,7 +390,11 @@
               <p class="section-heading__eyebrow">Lo más pedido</p>
               <h2 class="section-heading__title">Productos destacados</h2>
             </div>
-            <a class="btn btn--secondary" href="tienda.html" title="Ir a la tienda">
+            <a
+              class="btn btn--secondary"
+              href="tienda.html"
+              title="Ir a la tienda"
+            >
               Ver toda la tienda
               <img
                 src="img/icono-flecha-cacao.svg"
@@ -296,12 +409,24 @@
           <div class="productos__grid">
             <article class="producto-card" data-precio="15">
               <div class="producto-card__foto">
-                <img
-                  class="producto-card__imagen"
-                  src="img/pulsera-muneca.jpg"
-                  alt="Pulsera de mostacillas puesta en la muñeca"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pulsera-muneca-movil.webp"
+                    type="image/webp"
+                  />
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pulsera-muneca-movil.jpg"
+                  />
+                  <source srcset="img/pulsera-muneca.webp" type="image/webp" />
+                  <img
+                    class="producto-card__imagen"
+                    src="img/pulsera-muneca.jpg"
+                    alt="Pulsera de mostacillas puesta en la muñeca"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <div class="producto-card__info">
                 <span class="producto-card__etiqueta">Pulseras</span>
@@ -311,7 +436,8 @@
                   <button
                     class="producto-card__anadir"
                     type="button"
-                    title="Añadir al carrito" aria-label="Añadir Pulsera de mostacillas al carrito"
+                    title="Añadir al carrito"
+                    aria-label="Añadir Pulsera de mostacillas al carrito"
                   >
                     <img
                       src="img/icono-mas.svg"
@@ -327,12 +453,27 @@
 
             <article class="producto-card" data-precio="12">
               <div class="producto-card__foto">
-                <img
-                  class="producto-card__imagen"
-                  src="img/pulsera-roja-dorada.jpg"
-                  alt="Pulsera con detalles dorados"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pulsera-roja-dorada-movil.webp"
+                    type="image/webp"
+                  />
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pulsera-roja-dorada-movil.jpg"
+                  />
+                  <source
+                    srcset="img/pulsera-roja-dorada.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    class="producto-card__imagen"
+                    src="img/pulsera-roja-dorada.jpg"
+                    alt="Pulsera con detalles dorados"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <div class="producto-card__info">
                 <span class="producto-card__etiqueta">Pulseras</span>
@@ -342,7 +483,8 @@
                   <button
                     class="producto-card__anadir"
                     type="button"
-                    title="Añadir al carrito" aria-label="Añadir Pulsera con dije dorado al carrito"
+                    title="Añadir al carrito"
+                    aria-label="Añadir Pulsera con dije dorado al carrito"
                   >
                     <img
                       src="img/icono-mas.svg"
@@ -358,12 +500,24 @@
 
             <article class="producto-card" data-precio="10">
               <div class="producto-card__foto">
-                <img
-                  class="producto-card__imagen"
-                  src="img/pincel-madera.jpg"
-                  alt="Servilletero de madera pintado a mano"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pincel-madera-movil.webp"
+                    type="image/webp"
+                  />
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/pincel-madera-movil.jpg"
+                  />
+                  <source srcset="img/pincel-madera.webp" type="image/webp" />
+                  <img
+                    class="producto-card__imagen"
+                    src="img/pincel-madera.jpg"
+                    alt="Servilletero de madera pintado a mano"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <div class="producto-card__info">
                 <span class="producto-card__etiqueta">Madera pintada</span>
@@ -373,7 +527,8 @@
                   <button
                     class="producto-card__anadir"
                     type="button"
-                    title="Añadir al carrito" aria-label="Añadir Servilletero pintado al carrito"
+                    title="Añadir al carrito"
+                    aria-label="Añadir Servilletero pintado al carrito"
                   >
                     <img
                       src="img/icono-mas.svg"
@@ -389,12 +544,24 @@
 
             <article class="producto-card" data-precio="8">
               <div class="producto-card__foto">
-                <img
-                  class="producto-card__imagen"
-                  src="img/caja-bombones.jpg"
-                  alt="Caja de chocolates artesanales"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/caja-bombones-movil.webp"
+                    type="image/webp"
+                  />
+                  <source
+                    media="(max-width: 600px)"
+                    srcset="img/caja-bombones-movil.jpg"
+                  />
+                  <source srcset="img/caja-bombones.webp" type="image/webp" />
+                  <img
+                    class="producto-card__imagen"
+                    src="img/caja-bombones.jpg"
+                    alt="Caja de chocolates artesanales"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <div class="producto-card__info">
                 <span class="producto-card__etiqueta">Chocolates</span>
@@ -404,7 +571,8 @@
                   <button
                     class="producto-card__anadir"
                     type="button"
-                    title="Añadir al carrito" aria-label="Añadir Caja de chocolates al carrito"
+                    title="Añadir al carrito"
+                    aria-label="Añadir Caja de chocolates al carrito"
                   >
                     <img
                       src="img/icono-mas.svg"
@@ -434,7 +602,13 @@
                 gusto.
               </p>
             </div>
-            <a class="btn btn--light" href="https://wa.me/34670526950" target="_blank" rel="noreferrer" title="Escribir a ViLu por WhatsApp">
+            <a
+              class="btn btn--light"
+              href="https://wa.me/34670526950"
+              target="_blank"
+              rel="noreferrer"
+              title="Escribir a ViLu por WhatsApp"
+            >
               Pedir por WhatsApp
               <img
                 src="img/icono-flecha-terracota.svg"
@@ -451,12 +625,24 @@
       <section class="taller">
         <div class="container taller__container">
           <div class="taller__foto" aria-hidden="true">
-            <img
-              class="taller__imagen"
-              src="img/taller-manos.jpg"
-              alt="Manos trabajando en el taller de ViLu"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                media="(max-width: 600px)"
+                srcset="img/taller-manos-movil.webp"
+                type="image/webp"
+              />
+              <source
+                media="(max-width: 600px)"
+                srcset="img/taller-manos-movil.jpg"
+              />
+              <source srcset="img/taller-manos.webp" type="image/webp" />
+              <img
+                class="taller__imagen"
+                src="img/taller-manos.jpg"
+                alt="Manos trabajando en el taller de ViLu"
+                loading="lazy"
+              />
+            </picture>
           </div>
 
           <div class="taller__texto">
@@ -487,7 +673,11 @@
               </div>
             </div>
 
-            <a class="btn btn--secondary" href="taller.html" title="Ir al taller">
+            <a
+              class="btn btn--secondary"
+              href="taller.html"
+              title="Ir al taller"
+            >
               Conoce el taller
               <img
                 src="img/icono-flecha-cacao.svg"
@@ -630,14 +820,26 @@
         <div class="footer__columns">
           <div>
             <a class="logo logo--light" href="index.html" title="Ir a Inicio">
-              <img
-                class="logo__img"
-                src="img/logo.png"
-                alt=""
-                width="163"
-                height="200"
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  media="(max-width: 600px)"
+                  srcset="img/logo-movil.webp"
+                  type="image/webp"
+                />
+                <source
+                  media="(max-width: 600px)"
+                  srcset="img/logo-movil.png"
+                />
+                <source srcset="img/logo.webp" type="image/webp" />
+                <img
+                  class="logo__img"
+                  src="img/logo.png"
+                  alt=""
+                  width="163"
+                  height="200"
+                  loading="lazy"
+                />
+              </picture>
               <span class="logo__text">
                 <span class="logo__name">ViLu</span>
                 <span class="logo__tagline logo__tagline--light"
@@ -653,7 +855,10 @@
               <li>
                 <a
                   class="social__link"
-                  href="https://www.instagram.com/vilu.hechoconamor" target="_blank" rel="noreferrer" title="Instagram de ViLu"
+                  href="https://www.instagram.com/vilu.hechoconamor"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Instagram de ViLu"
                   aria-label="Instagram de ViLu"
                   ><img
                     src="img/icono-instagram.svg"
@@ -666,7 +871,10 @@
               <li>
                 <a
                   class="social__link"
-                  href="https://www.tiktok.com/@vilu.hechoconamor" target="_blank" rel="noreferrer" title="TikTok de ViLu"
+                  href="https://www.tiktok.com/@vilu.hechoconamor"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="TikTok de ViLu"
                   aria-label="TikTok de ViLu"
                   ><img
                     src="img/icono-tiktok.svg"
@@ -679,7 +887,10 @@
               <li>
                 <a
                   class="social__link"
-                  href="https://wa.me/34670526950" target="_blank" rel="noreferrer" title="Escribir a ViLu por WhatsApp"
+                  href="https://wa.me/34670526950"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Escribir a ViLu por WhatsApp"
                   aria-label="WhatsApp de ViLu"
                   ><img
                     src="img/icono-whatsapp.svg"
@@ -695,20 +906,48 @@
           <nav aria-label="Explora">
             <h2 class="footer__title">Explora</h2>
             <ul class="footer__list">
-              <li><a class="footer__link" href="index.html" title="Ir a Inicio">Inicio</a></li>
-              <li><a class="footer__link" href="tienda.html" title="Ir a la tienda">Tienda</a></li>
-              <li><a class="footer__link" href="taller.html" title="Ir al taller">Taller</a></li>
               <li>
-                <a class="footer__link" href="personalizados.html" title="Ir a pedidos personalizados"
+                <a class="footer__link" href="index.html" title="Ir a Inicio"
+                  >Inicio</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="tienda.html"
+                  title="Ir a la tienda"
+                  >Tienda</a
+                >
+              </li>
+              <li>
+                <a class="footer__link" href="taller.html" title="Ir al taller"
+                  >Taller</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="personalizados.html"
+                  title="Ir a pedidos personalizados"
                   >Personalizados</a
                 >
               </li>
               <li>
-                <a class="footer__link" href="nuestra-historia.html" title="Ir a Nuestra Historia"
+                <a
+                  class="footer__link"
+                  href="nuestra-historia.html"
+                  title="Ir a Nuestra Historia"
                   >Nuestra Historia</a
                 >
               </li>
-              <li><a class="footer__link" href="contacto.html" title="Ir a contacto">Contacto</a></li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="contacto.html"
+                  title="Ir a contacto"
+                  >Contacto</a
+                >
+              </li>
             </ul>
           </nav>
 
@@ -716,17 +955,26 @@
             <h2 class="footer__title">Ayuda</h2>
             <ul class="footer__list">
               <li>
-                <a class="footer__link" href="contacto.html" title="Ir a contacto"
+                <a
+                  class="footer__link"
+                  href="contacto.html"
+                  title="Ir a contacto"
                   >Envíos y entregas</a
                 >
               </li>
               <li>
-                <a class="footer__link" href="personalizados.html" title="Ir a pedidos personalizados"
+                <a
+                  class="footer__link"
+                  href="personalizados.html"
+                  title="Ir a pedidos personalizados"
                   >Pedidos personalizados</a
                 >
               </li>
               <li>
-                <a class="footer__link" href="contacto.html#preguntas" title="Ir a preguntas frecuentes"
+                <a
+                  class="footer__link"
+                  href="contacto.html#preguntas"
+                  title="Ir a preguntas frecuentes"
                   >Preguntas frecuentes</a
                 >
               </li>
@@ -749,7 +997,11 @@
                   placeholder="Tu correo"
                   required
                 />
-                <button class="btn btn--primary" type="submit" title="Enviar formulario">
+                <button
+                  class="btn btn--primary"
+                  type="submit"
+                  title="Enviar formulario"
+                >
                   Suscribirme
                 </button>
               </div>
@@ -765,7 +1017,8 @@
             ><span class="visually-hidden"> love</span> by
             <a
               class="footer__link"
-              href="https://creatuapp.es" title="Visitar creatuapp.es"
+              href="https://creatuapp.es"
+              title="Visitar creatuapp.es"
               target="_blank"
               rel="noopener noreferrer"
               >creatuapp.es</a
@@ -777,7 +1030,12 @@
 
     <script src="js/main.js" defer></script>
     <dialog class="carrito" id="carrito">
-      <button class="carrito__cerrar" type="button" aria-label="Cerrar carrito" title="Cerrar carrito">
+      <button
+        class="carrito__cerrar"
+        type="button"
+        aria-label="Cerrar carrito"
+        title="Cerrar carrito"
+      >
         ✕
       </button>
       <h2 class="carrito__titulo">Tu cesta</h2>
@@ -787,7 +1045,11 @@
         <span>Total</span>
         <span class="carrito__total">0,00 €</span>
       </div>
-      <button class="carrito__enviar" type="button" title="Enviar pedido por WhatsApp">
+      <button
+        class="carrito__enviar"
+        type="button"
+        title="Enviar pedido por WhatsApp"
+      >
         Enviar pedido por WhatsApp
       </button>
     </dialog>
