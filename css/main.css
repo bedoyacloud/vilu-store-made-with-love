@@ -1629,6 +1629,108 @@ ul {
   font-weight: 600;
 }
 
+/* 29B. HOVER, ACTIVE Y TRANSICIONES (elementos interactivos) */
+
+/* Transición suave al entrar y al salir del hover (sin usar all) */
+.logo,
+.btn,
+.nav__link,
+.cart,
+.menu-boton,
+.footer__link,
+.social__link,
+.newsletter__box,
+.categoria-card__enlace,
+.producto-card__anadir,
+.chip-filtro,
+.campo__input,
+.galeria__boton,
+.pregunta__resumen,
+.historia-slider__flecha,
+.historia-slider__punto,
+.taller-proceso__flecha,
+.lightbox__flecha,
+.lightbox__cerrar,
+.carrito__cerrar,
+.carrito__enviar,
+.carrito__item-quitar,
+.carrito__item-cantidad-boton {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    filter 0.2s,
+    opacity 0.2s;
+}
+
+/* Hover: los que ya lo tienen (btn, nav, footer, social, categoría, añadir) se mantienen */
+.logo:hover {
+  opacity: 0.8;
+}
+
+.btn--light:hover,
+.cart:hover,
+.menu-boton:hover,
+.historia-slider__flecha:hover,
+.taller-proceso__flecha:hover,
+.lightbox__flecha:hover,
+.lightbox__cerrar:hover,
+.carrito__cerrar:hover,
+.carrito__item-cantidad-boton:hover {
+  background-color: var(--color-rosa-arena);
+}
+
+.chip-filtro:hover,
+.campo__input:hover,
+.campo__input:focus {
+  border-color: var(--color-terracota);
+}
+
+.newsletter__box:hover,
+.newsletter__box:focus-within,
+.carrito__enviar:hover,
+.galeria__boton:hover {
+  filter: brightness(0.92);
+}
+
+.historia-slider__punto:hover {
+  opacity: 0.6;
+}
+
+.historia-slider__punto--activo:hover {
+  opacity: 1;
+}
+
+.pregunta__resumen:hover,
+.carrito__item-quitar:hover {
+  color: var(--color-terracota-oscuro);
+}
+
+/* Active: al pulsar, el elemento se oscurece un poco */
+.logo:active,
+.btn:active,
+.nav__link:active,
+.cart:active,
+.menu-boton:active,
+.footer__link:active,
+.social__link:active,
+.categoria-card__enlace:active,
+.producto-card__anadir:active,
+.chip-filtro:active,
+.galeria__boton:active,
+.pregunta__resumen:active,
+.historia-slider__flecha:active,
+.historia-slider__punto:active,
+.taller-proceso__flecha:active,
+.lightbox__flecha:active,
+.lightbox__cerrar:active,
+.carrito__cerrar:active,
+.carrito__enviar:active,
+.carrito__item-quitar:active,
+.carrito__item-cantidad-boton:active {
+  filter: brightness(0.85);
+}
+
 /* 30. RESPONSIVE */
 @media (max-width: 1200px) {
   .footer__columns {
