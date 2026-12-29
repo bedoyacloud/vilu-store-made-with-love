@@ -53,14 +53,19 @@
     <header class="header">
       <div class="container header__container">
         <a class="logo" href="index.html" title="Ir a Inicio">
-          <img
-            class="logo__img"
-            src="img/logo.png"
-            alt=""
-            width="163"
-            height="200"
-            loading="lazy"
-          />
+          <picture>
+            <source media="(max-width: 600px)" srcset="img/logo-movil.webp" type="image/webp" />
+            <source media="(max-width: 600px)" srcset="img/logo-movil.png" />
+            <source srcset="img/logo.webp" type="image/webp" />
+            <img
+              class="logo__img"
+              src="img/logo.png"
+              alt=""
+              width="163"
+              height="200"
+              loading="lazy"
+            />
+          </picture>
           <span class="logo__text">
             <span class="logo__name">ViLu</span>
             <span class="logo__tagline">Hecho con amor</span>
@@ -139,12 +144,17 @@
       <section class="quienes-somos">
         <div class="container quienes-somos__container">
           <div class="quienes-somos__foto">
-            <img
-              class="quienes-somos__imagen"
-              src="img/taller-manos.jpg"
-              alt="Manos trabajando en el taller de ViLu"
-              loading="lazy"
-            />
+            <picture>
+              <source media="(max-width: 600px)" srcset="img/taller-manos-movil.webp" type="image/webp" />
+              <source media="(max-width: 600px)" srcset="img/taller-manos-movil.jpg" />
+              <source srcset="img/taller-manos.webp" type="image/webp" />
+              <img
+                class="quienes-somos__imagen"
+                src="img/taller-manos.jpg"
+                alt="Manos trabajando en el taller de ViLu"
+                loading="lazy"
+              />
+            </picture>
           </div>
 
           <div class="quienes-somos__texto">
@@ -299,62 +309,92 @@
           <div class="galeria__grid">
             <div class="galeria__foto">
               <button class="galeria__boton" type="button" title="Ampliar foto">
-                <img
-                  class="galeria__imagen"
-                  src="img/taller/taller-madre-hija.jpg"
-                  alt="Madre e hijas trabajando juntas en el taller"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="img/taller/taller-madre-hija-movil.webp" type="image/webp" />
+                  <source media="(max-width: 600px)" srcset="img/taller/taller-madre-hija-movil.jpg" />
+                  <source srcset="img/taller/taller-madre-hija.webp" type="image/webp" />
+                  <img
+                    class="galeria__imagen"
+                    src="img/taller/taller-madre-hija.jpg"
+                    alt="Madre e hijas trabajando juntas en el taller"
+                    loading="lazy"
+                  />
+                </picture>
               </button>
             </div>
             <div class="galeria__foto">
               <button class="galeria__boton" type="button" title="Ampliar foto">
-                <img
-                  class="galeria__imagen"
-                  src="img/taller/taller-tejiendo.jpg"
-                  alt="Niña tejiendo una pulsera en el telar de madera"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="img/taller/taller-tejiendo-movil.webp" type="image/webp" />
+                  <source media="(max-width: 600px)" srcset="img/taller/taller-tejiendo-movil.jpg" />
+                  <source srcset="img/taller/taller-tejiendo.webp" type="image/webp" />
+                  <img
+                    class="galeria__imagen"
+                    src="img/taller/taller-tejiendo.jpg"
+                    alt="Niña tejiendo una pulsera en el telar de madera"
+                    loading="lazy"
+                  />
+                </picture>
               </button>
             </div>
             <div class="galeria__foto">
               <button class="galeria__boton" type="button" title="Ampliar foto">
-                <img
-                  class="galeria__imagen"
-                  src="img/pulseras/pulsera-colores-2.jpg"
-                  alt="Pulseras de colores terminadas"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="img/pulseras/pulsera-colores-2-movil.webp" type="image/webp" />
+                  <source media="(max-width: 600px)" srcset="img/pulseras/pulsera-colores-2-movil.jpg" />
+                  <source srcset="img/pulseras/pulsera-colores-2.webp" type="image/webp" />
+                  <img
+                    class="galeria__imagen"
+                    src="img/pulseras/pulsera-colores-2.jpg"
+                    alt="Pulseras de colores terminadas"
+                    loading="lazy"
+                  />
+                </picture>
               </button>
             </div>
             <div class="galeria__foto">
               <button class="galeria__boton" type="button" title="Ampliar foto">
-                <img
-                  class="galeria__imagen"
-                  src="img/pulseras/pulsera-colores-3.jpg"
-                  alt="Pulsera tejida con cuentas de colores"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="img/pulseras/pulsera-colores-3-movil.webp" type="image/webp" />
+                  <source media="(max-width: 600px)" srcset="img/pulseras/pulsera-colores-3-movil.jpg" />
+                  <source srcset="img/pulseras/pulsera-colores-3.webp" type="image/webp" />
+                  <img
+                    class="galeria__imagen"
+                    src="img/pulseras/pulsera-colores-3.jpg"
+                    alt="Pulsera tejida con cuentas de colores"
+                    loading="lazy"
+                  />
+                </picture>
               </button>
             </div>
             <div class="galeria__foto">
               <button class="galeria__boton" type="button" title="Ampliar foto">
-                <img
-                  class="galeria__imagen"
-                  src="img/madera/organizador-costura-abierto.jpg"
-                  alt="Caja organizadora de madera pintada, abierta"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="img/madera/organizador-costura-abierto-movil.webp" type="image/webp" />
+                  <source media="(max-width: 600px)" srcset="img/madera/organizador-costura-abierto-movil.jpg" />
+                  <source srcset="img/madera/organizador-costura-abierto.webp" type="image/webp" />
+                  <img
+                    class="galeria__imagen"
+                    src="img/madera/organizador-costura-abierto.jpg"
+                    alt="Caja organizadora de madera pintada, abierta"
+                    loading="lazy"
+                  />
+                </picture>
               </button>
             </div>
             <div class="galeria__foto">
               <button class="galeria__boton" type="button" title="Ampliar foto">
-                <img
-                  class="galeria__imagen"
-                  src="img/madera/organizador-costura-tapa.jpg"
-                  alt="Tapa de caja organizadora pintada con motivo de costura"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="img/madera/organizador-costura-tapa-movil.webp" type="image/webp" />
+                  <source media="(max-width: 600px)" srcset="img/madera/organizador-costura-tapa-movil.jpg" />
+                  <source srcset="img/madera/organizador-costura-tapa.webp" type="image/webp" />
+                  <img
+                    class="galeria__imagen"
+                    src="img/madera/organizador-costura-tapa.jpg"
+                    alt="Tapa de caja organizadora pintada con motivo de costura"
+                    loading="lazy"
+                  />
+                </picture>
               </button>
             </div>
           </div>
@@ -415,14 +455,19 @@
         <div class="footer__columns">
           <div>
             <a class="logo logo--light" href="index.html" title="Ir a Inicio">
-              <img
-                class="logo__img"
-                src="img/logo.png"
-                alt=""
-                width="163"
-                height="200"
-                loading="lazy"
-              />
+              <picture>
+                <source media="(max-width: 600px)" srcset="img/logo-movil.webp" type="image/webp" />
+                <source media="(max-width: 600px)" srcset="img/logo-movil.png" />
+                <source srcset="img/logo.webp" type="image/webp" />
+                <img
+                  class="logo__img"
+                  src="img/logo.png"
+                  alt=""
+                  width="163"
+                  height="200"
+                  loading="lazy"
+                />
+              </picture>
               <span class="logo__text">
                 <span class="logo__name">ViLu</span>
                 <span class="logo__tagline logo__tagline--light"
