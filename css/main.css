@@ -1590,6 +1590,7 @@ ul {
 }
 
 .carrito__enviar {
+  display: block;
   width: 100%;
   margin-top: 1rem;
   padding: 0.75rem;
@@ -1599,6 +1600,16 @@ ul {
   color: var(--color-blanco);
   font-weight: 600;
   cursor: pointer;
+}
+
+.carrito--vacio .carrito__lista,
+.carrito--vacio .carrito__total-fila,
+.carrito--vacio .carrito__enviar {
+  display: none;
+}
+
+.carrito--vacio .carrito__vacio {
+  display: block;
 }
 
 /* 29. VALIDACIÓN DE FORMULARIOS (newsletter y contacto) */
@@ -1903,7 +1914,6 @@ ul {
   .galeria__grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
 }
 
 @media (max-width: 480px) {

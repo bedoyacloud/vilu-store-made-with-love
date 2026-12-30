@@ -63,9 +63,21 @@ if (lightbox) {
     });
   });
 
-  botonCerrar.addEventListener("click", () => lightbox.close());
-  botonAnterior.addEventListener("click", () => cambiarFoto(-1));
-  botonSiguiente.addEventListener("click", () => cambiarFoto(1));
+  function cerrarLightbox() {
+    lightbox.close();
+  }
+
+  function fotoAnterior() {
+    cambiarFoto(-1);
+  }
+
+  function fotoSiguiente() {
+    cambiarFoto(1);
+  }
+
+  botonCerrar.addEventListener("click", cerrarLightbox);
+  botonAnterior.addEventListener("click", fotoAnterior);
+  botonSiguiente.addEventListener("click", fotoSiguiente);
 
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) {
@@ -116,12 +128,16 @@ chipsFiltro.forEach((chip) => {
     productos.forEach((producto) => {
       const coincide =
         categoria === "todo" || producto.dataset.categoria === categoria;
-      producto.style.display = coincide ? "" : "none";
-      if (coincide) visibles++;
+      if (coincide) {
+        producto.style.display = "";
+        visibles++;
+      } else {
+        producto.style.display = "none";
+      }
     });
 
     if (contadorProductos) {
-      contadorProductos.textContent = `${visibles} productos`;
+      contadorProductos.textContent = visibles + " productos";
     }
   });
 });
@@ -171,27 +187,31 @@ if (carrusel) {
   calcularPorPantalla();
   moverCarrusel();
 
-  flechaProcesoIzq.addEventListener("click", () => {
+  function procesoAnterior() {
     if (indiceProceso > 0) {
       indiceProceso--;
       pausarVideosProceso();
       moverCarrusel();
     }
-  });
+  }
 
-  flechaProcesoDer.addEventListener("click", () => {
+  function procesoSiguiente() {
     if (indiceProceso < videosProceso.length - porPantalla) {
       indiceProceso++;
       pausarVideosProceso();
       moverCarrusel();
     }
-  });
+  }
 
-  window.addEventListener("resize", () => {
+  function ajustarCarrusel() {
     calcularPorPantalla();
     indiceProceso = 0;
     moverCarrusel();
-  });
+  }
+
+  flechaProcesoIzq.addEventListener("click", procesoAnterior);
+  flechaProcesoDer.addEventListener("click", procesoSiguiente);
+  window.addEventListener("resize", ajustarCarrusel);
 }
 
 /* 6. SLIDER DE VÍDEOS (Nuestra Historia) · nuestra-historia.html */
@@ -235,23 +255,26 @@ if (sliderHistoria) {
     videosHistoria.forEach((video) => video.pause());
   }
 
-  flechaHistoriaIzq.addEventListener("click", () => {
+  function slideAnterior() {
     if (indiceHistoria === 0) {
       indiceHistoria = itemsHistoria.length - 1;
     } else {
       indiceHistoria = indiceHistoria - 1;
     }
     mostrarSlideHistoria();
-  });
+  }
 
-  flechaHistoriaDer.addEventListener("click", () => {
+  function slideSiguiente() {
     if (indiceHistoria === itemsHistoria.length - 1) {
       indiceHistoria = 0;
     } else {
       indiceHistoria = indiceHistoria + 1;
     }
     mostrarSlideHistoria();
-  });
+  }
+
+  flechaHistoriaIzq.addEventListener("click", slideAnterior);
+  flechaHistoriaDer.addEventListener("click", slideSiguiente);
 
   puntosHistoria.forEach((punto, index) => {
     punto.addEventListener("click", () => {
@@ -344,25 +367,15 @@ function cambiarCantidad(nombre, cambio) {
 function pintarCarrito() {
   const carrito = leerCarrito();
   const lista = dialogoCarrito.querySelector(".carrito__lista");
-  const vacio = dialogoCarrito.querySelector(".carrito__vacio");
-  const totalFila = dialogoCarrito.querySelector(".carrito__total-fila");
-  const botonEnviar = dialogoCarrito.querySelector(".carrito__enviar");
   const totalTexto = dialogoCarrito.querySelector(".carrito__total");
 
   lista.innerHTML = "";
 
+  dialogoCarrito.classList.toggle("carrito--vacio", carrito.length === 0);
+
   if (carrito.length === 0) {
-    vacio.style.display = "block";
-    lista.style.display = "none";
-    totalFila.style.display = "none";
-    botonEnviar.style.display = "none";
     return;
   }
-
-  vacio.style.display = "none";
-  lista.style.display = "flex";
-  totalFila.style.display = "flex";
-  botonEnviar.style.display = "block";
 
   let total = 0;
 
@@ -435,20 +448,16 @@ function pintarCarrito() {
 }
 
 if (dialogoCarrito) {
-  botonesCart.forEach((boton) => {
-    boton.addEventListener("click", () => {
-      pintarCarrito();
-      dialogoCarrito.showModal();
-    });
-  });
+  function abrirCarrito() {
+    pintarCarrito();
+    dialogoCarrito.showModal();
+  }
 
-  const botonCerrarCarrito = dialogoCarrito.querySelector(".carrito__cerrar");
-  botonCerrarCarrito.addEventListener("click", () => {
+  function cerrarCarrito() {
     dialogoCarrito.close();
-  });
+  }
 
-  const botonEnviarWhatsApp = dialogoCarrito.querySelector(".carrito__enviar");
-  botonEnviarWhatsApp.addEventListener("click", () => {
+  function enviarPedido() {
     const carrito = leerCarrito();
     let mensaje = "Hola, quiero hacer este pedido:\n";
     let total = 0;
@@ -474,7 +483,17 @@ if (dialogoCarrito) {
       "?text=" +
       encodeURIComponent(mensaje);
     window.open(url, "_blank");
+  }
+
+  botonesCart.forEach((boton) => {
+    boton.addEventListener("click", abrirCarrito);
   });
+
+  const botonCerrarCarrito = dialogoCarrito.querySelector(".carrito__cerrar");
+  botonCerrarCarrito.addEventListener("click", cerrarCarrito);
+
+  const botonEnviarWhatsApp = dialogoCarrito.querySelector(".carrito__enviar");
+  botonEnviarWhatsApp.addEventListener("click", enviarPedido);
 }
 
 /* 8. VALIDACIÓN DE NEWSLETTER Y FORMULARIO DE CONTACTO */
