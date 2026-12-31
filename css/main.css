@@ -138,10 +138,11 @@ ul {
 /* En el footer (fondo oscuro) la libélula lleva una placa clara detrás:
    su ilustración está pensada para verse sobre fondo blanco. */
 .logo--light .logo__img {
-  height: 4.5rem;
-  padding: 0.375rem;
-  border-radius: 0.75rem;
+  height: 3.75rem;
+  margin: 0.375rem;
+  border-radius: 0.375rem;
   background-color: var(--color-crema);
+  box-shadow: 0 0 0 0.375rem var(--color-crema);
 }
 
 .logo__text {
@@ -773,7 +774,7 @@ ul {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background-color: var(--color-salvia);
+  background-color: var(--color-salvia-oscuro);
   color: var(--color-blanco);
   font-family: var(--font-display);
   font-size: 1.625rem;

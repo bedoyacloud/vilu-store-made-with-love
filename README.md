@@ -54,6 +54,12 @@ Cada cambio se hizo en un commit propio (ver tabla más abajo):
 | SEO | 100 |
 | Rendimiento | 95–100 en móvil · 100 en escritorio |
 
+### Resultados de Unlighthouse (sitio publicado)
+
+Medido con [Unlighthouse](https://unlighthouse.dev) sobre el sitio publicado (`npx unlighthouse@beta --site https://tiendas-vilu.creatuapp.es/`), en móvil y con red limitada: media del sitio 99, con las 7 rutas aprobadas.
+
+![Resultados de Unlighthouse sobre el sitio publicado: media 99, Accesibilidad 99, Rendimiento 98, Mejores prácticas 99 y SEO 100](docs/unlighthouse-resultados.png)
+
 ### Decisiones tomadas
 
 - **`loading="lazy"` en todas las fotos**, también en la primera pantalla, porque así lo recomendó el profesor. Quitarlo en las primeras imágenes subiría el rendimiento móvil a 99–100, pero se mantiene la recomendación.
