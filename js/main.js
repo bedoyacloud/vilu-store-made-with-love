@@ -137,7 +137,11 @@ chipsFiltro.forEach((chip) => {
     });
 
     if (contadorProductos) {
-      contadorProductos.textContent = visibles + " productos";
+      if (visibles === 1) {
+        contadorProductos.textContent = "1 producto";
+      } else {
+        contadorProductos.textContent = visibles + " productos";
+      }
     }
   });
 });
