@@ -2,8 +2,10 @@
 <html lang="es">
   <!-- ViLu · tienda.html · Tienda: catálogo completo con filtros por categoría y botón para añadir a la cesta. -->
   <head>
+    <!-- AJUSTES BÁSICOS: codificación de caracteres y adaptación a pantallas de móvil -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- SEO: título de la pestaña y descripción que ven los buscadores -->
     <title>
       ViLu · Tienda — Pulseras, madera pintada y chocolates hechos a mano
     </title>
@@ -12,6 +14,7 @@
       content="Descubre la tienda de ViLu: pulseras, madera pintada y chocolates hechos a mano en Sevilla."
     />
 
+    <!-- OPEN GRAPH: datos para la vista previa al compartir el enlace (WhatsApp, redes) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ViLu" />
     <meta property="og:locale" content="es_ES" />
@@ -31,8 +34,10 @@
       property="og:image"
       content="https://tiendas-vilu.creatuapp.es/img/logo.png"
     />
+    <!-- ICONOS: favicon de la pestaña e icono para la pantalla de inicio del móvil -->
     <link rel="icon" href="img/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <!-- FUENTES: se precargan DM Sans y Fraunces para evitar saltos de texto al cargar -->
 
     <link
       rel="preload"
@@ -49,10 +54,12 @@
       crossorigin
     />
 
+    <!-- ESTILOS: hoja de estilos única del sitio -->
     <link rel="stylesheet" href="css/main.css" />
   </head>
 
   <body>
+    <!-- CABECERA: logo, menú principal y acciones (cesta, WhatsApp y botón hamburguesa) -->
     <header class="header">
       <div class="container header__container">
         <a class="logo" href="index.html" title="Ir a Inicio">
@@ -79,6 +86,7 @@
           </span>
         </a>
 
+        <!-- MENÚ PRINCIPAL: enlaces a las páginas del sitio (en móvil se abre con la hamburguesa) -->
         <nav class="nav" id="menu-principal" aria-label="Menú principal">
           <ul class="nav__list">
             <li>
@@ -131,6 +139,7 @@
           tabindex="-1"
         ></button>
 
+        <!-- ACCIONES: botón de la cesta con contador, botón de WhatsApp y botón hamburguesa (móvil) -->
         <div class="header__actions">
           <button
             class="cart"
@@ -171,7 +180,9 @@
       </div>
     </header>
 
+    <!-- CONTENIDO PRINCIPAL: bloques propios de cada página -->
     <main>
+      <!-- CABECERA DE PÁGINA: título y breve introducción -->
       <section class="cabecera-pagina">
         <div class="container cabecera-pagina__container">
           <p class="cabecera-pagina__eyebrow">Tienda</p>
@@ -635,6 +646,7 @@
         </div>
       </section>
 
+      <!-- BANNER: invitación a pedir un regalo personalizado -->
       <section class="banner-personalizados">
         <div class="container">
           <div class="banner-cta">
@@ -668,6 +680,7 @@
         </div>
       </section>
 
+      <!-- BENEFICIOS: ventajas de comprar en ViLu -->
       <section class="beneficios">
         <h2 class="visually-hidden">Por qué comprar en ViLu</h2>
         <div class="container beneficios__grid">
@@ -728,8 +741,10 @@
       </section>
     </main>
 
+    <!-- PIE DE PÁGINA: logo, redes, enlaces de ayuda, suscripción y créditos -->
     <footer class="footer">
       <div class="container">
+        <!-- COLUMNAS DEL PIE: marca con redes, enlaces de exploración y ayuda, y suscripción -->
         <div class="footer__columns">
           <div>
             <a class="logo logo--light" href="index.html" title="Ir a Inicio">
@@ -764,6 +779,7 @@
               Pulseras, madera pintada y chocolates hechos a mano por dos
               hermanas emprendedoras en Sevilla.
             </p>
+            <!-- REDES SOCIALES: Instagram, TikTok y WhatsApp -->
             <ul class="social">
               <li>
                 <a
@@ -816,6 +832,7 @@
             </ul>
           </div>
 
+          <!-- EXPLORA: acceso rápido a las páginas del sitio -->
           <nav aria-label="Explora">
             <h2 class="footer__title">Explora</h2>
             <ul class="footer__list">
@@ -865,6 +882,7 @@
           </nav>
 
           <div>
+            <!-- AYUDA: envíos, pedidos personalizados y preguntas frecuentes -->
             <h2 class="footer__title">Ayuda</h2>
             <ul class="footer__list">
               <li>
@@ -897,6 +915,7 @@
           <div>
             <h2 class="footer__title">Novedades</h2>
 
+            <!-- NEWSLETTER: formulario de suscripción (se valida con JavaScript, sin envío real) -->
             <form class="newsletter" action="#" method="post" novalidate>
               <label class="newsletter__label" for="newsletter-email"
                 >Recibe las nuevas colecciones en tu correo.</label
@@ -923,6 +942,7 @@
           </div>
         </div>
 
+        <!-- BARRA INFERIOR: derechos de autor y créditos de la web -->
         <div class="footer__bottom">
           <p>© 2026 ViLu · Hecho a mano en Sevilla</p>
           <p>
@@ -941,7 +961,9 @@
       </div>
     </footer>
 
+    <!-- SCRIPT: JavaScript de todo el sitio (carga diferida con defer) -->
     <script src="js/main.js" defer></script>
+    <!-- CESTA: ventana con los productos añadidos y el botón para enviar el pedido por WhatsApp -->
     <dialog class="carrito" id="carrito">
       <button
         class="carrito__cerrar"
