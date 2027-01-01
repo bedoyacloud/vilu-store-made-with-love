@@ -158,8 +158,8 @@ chipsFiltro.forEach((chip) => {
   });
 });
 
-/* 5. CARRUSEL DE VIDEOS (proceso) · taller.html */
-const carrusel = document.querySelector(".taller-proceso__grid");
+/* 5. CARRUSEL DE VIDEOS (proceso) · taller.html: desplaza la fila de vídeos con las flechas */
+const carrusel = document.querySelector(".taller-proceso__grid"); // Fila de vídeos que se desplaza
 
 if (carrusel) {
   const videosProceso = carrusel.querySelectorAll(".taller-proceso__video");
@@ -170,10 +170,11 @@ if (carrusel) {
   const flechaProcesoDer = document.querySelector(
     ".taller-proceso__flecha--derecha",
   );
-  let porPantalla = 3;
-  let indiceProceso = 0;
+  let porPantalla = 3; // Vídeos visibles a la vez: 3, 2 o 1 según el ancho de la ventana
+  let indiceProceso = 0; // Posición del primer vídeo visible
 
   function calcularPorPantalla() {
+    // Cuántos vídeos caben: 1 (menos de 640px), 2 (menos de 1024px) o 3, como los @media del CSS
     const ancho = window.innerWidth;
     if (ancho < 640) {
       porPantalla = 1;
@@ -185,6 +186,7 @@ if (carrusel) {
   }
 
   function moverCarrusel() {
+    // Desplaza la fila (margin-left negativo: ancho + 24px de gap) y desactiva las flechas en los extremos
     const anchoItem = itemsProceso[0].offsetWidth;
     const desplazamiento = indiceProceso * (anchoItem + 24);
     carrusel.style.marginLeft = "-" + desplazamiento + "px";
@@ -197,6 +199,7 @@ if (carrusel) {
   }
 
   function pausarVideosProceso() {
+    // Pausa todos los vídeos antes de mover el carrusel
     videosProceso.forEach((video) => video.pause());
   }
 
@@ -204,6 +207,7 @@ if (carrusel) {
   moverCarrusel();
 
   function procesoAnterior() {
+    // Retrocede un vídeo. Evento: click en la flecha izquierda
     if (indiceProceso > 0) {
       indiceProceso--;
       pausarVideosProceso();
@@ -212,6 +216,7 @@ if (carrusel) {
   }
 
   function procesoSiguiente() {
+    // Avanza un vídeo. Evento: click en la flecha derecha
     if (indiceProceso < videosProceso.length - porPantalla) {
       indiceProceso++;
       pausarVideosProceso();
@@ -220,6 +225,7 @@ if (carrusel) {
   }
 
   function ajustarCarrusel() {
+    // Recalcula los vídeos por pantalla y vuelve al primero. Evento: resize de la ventana
     calcularPorPantalla();
     indiceProceso = 0;
     moverCarrusel();
@@ -230,8 +236,8 @@ if (carrusel) {
   window.addEventListener("resize", ajustarCarrusel);
 }
 
-/* 6. SLIDER DE VÍDEOS (Nuestra Historia) · nuestra-historia.html */
-const sliderHistoria = document.querySelector(".historia-slider");
+/* 6. SLIDER DE VÍDEOS (Nuestra Historia) · nuestra-historia.html: flechas y puntos */
+const sliderHistoria = document.querySelector(".historia-slider"); // Slider de vídeos de la historia
 
 if (sliderHistoria) {
   const itemsHistoria = sliderHistoria.querySelectorAll(
@@ -248,9 +254,10 @@ if (sliderHistoria) {
   );
   const puntosHistoria = document.querySelectorAll(".historia-slider__punto");
   const contadorHistoria = document.querySelector(".historia-slider__contador");
-  let indiceHistoria = 0;
+  let indiceHistoria = 0; // Posición del vídeo activo
 
   function mostrarSlideHistoria() {
+    // Marca como activos el vídeo y el punto actuales, escribe el contador "1 / N" y pausa los vídeos
     itemsHistoria.forEach((item, index) => {
       item.classList.toggle(
         "historia-slider__item--activo",
@@ -272,6 +279,7 @@ if (sliderHistoria) {
   }
 
   function slideAnterior() {
+    // Vídeo anterior; desde el primero salta al último. Evento: click en la flecha izquierda
     if (indiceHistoria === 0) {
       indiceHistoria = itemsHistoria.length - 1;
     } else {
@@ -281,6 +289,7 @@ if (sliderHistoria) {
   }
 
   function slideSiguiente() {
+    // Vídeo siguiente; desde el último vuelve al primero. Evento: click en la flecha derecha
     if (indiceHistoria === itemsHistoria.length - 1) {
       indiceHistoria = 0;
     } else {
@@ -294,6 +303,7 @@ if (sliderHistoria) {
 
   puntosHistoria.forEach((punto, index) => {
     punto.addEventListener("click", () => {
+      // Lleva directamente al vídeo de este punto
       indiceHistoria = index;
       mostrarSlideHistoria();
     });
