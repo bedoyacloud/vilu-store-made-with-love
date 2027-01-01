@@ -574,7 +574,7 @@
       </section>
 
       <!-- LIGHTBOX: ventana que amplía la foto elegida, con flechas y botón de cerrar -->
-      <dialog class="lightbox" id="lightbox">
+      <dialog class="lightbox" id="lightbox" aria-label="Galería de fotos">
         <button
           class="lightbox__cerrar"
           type="button"
@@ -591,7 +591,7 @@
         >
           ←
         </button>
-        <img class="lightbox__imagen" src="" alt="" />
+        <img class="lightbox__imagen" src="data:," alt="" />
         <button
           class="lightbox__flecha lightbox__flecha--derecha"
           type="button"
@@ -827,7 +827,7 @@
     <!-- SCRIPT: JavaScript de todo el sitio (carga diferida con defer) -->
     <script src="js/main.js" defer></script>
     <!-- CESTA: ventana con los productos añadidos y el botón para enviar el pedido por WhatsApp -->
-    <dialog class="carrito" id="carrito">
+    <dialog class="carrito" id="carrito" aria-label="Tu cesta">
       <button
         class="carrito__cerrar"
         type="button"
