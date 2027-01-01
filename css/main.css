@@ -367,7 +367,7 @@ ul {
   font-size: 0.875em;
 }
 
-/* 8. HERO */
+/* 8. HERO: portada de index con texto, botones y foto con tarjeta flotante */
 .hero {
   padding: 4.5rem 0 5rem;
 }
@@ -378,6 +378,7 @@ ul {
   gap: 4rem;
 }
 
+/* Columna de texto: eyebrow, título, descripción y botones apilados */
 .hero__text {
   flex: 1;
   display: flex;
@@ -430,6 +431,7 @@ ul {
   font-weight: 700;
 }
 
+/* La foto rellena su contenedor y se recorta sin deformarse (object-fit: cover) */
 .hero__imagen {
   width: 100%;
   height: 100%;
@@ -438,6 +440,7 @@ ul {
 
 .hero__badge {
   position: absolute;
+  /* Tarjeta flotante: sobresale 2.5rem por la izquierda de la foto */
   left: -2.5rem;
   bottom: 1.25rem;
   display: flex;
@@ -473,7 +476,7 @@ ul {
   font-size: 0.875em;
 }
 
-/* 9. CATEGORÍAS */
+/* 9. CATEGORÍAS: título de sección reutilizable (.section-heading) y tarjetas de categoría */
 .section-heading {
   display: flex;
   flex-direction: column;
@@ -481,6 +484,7 @@ ul {
   margin-bottom: 2.5rem;
 }
 
+/* Texto pequeño en mayúsculas sobre el título; lo usan varias secciones */
 .section-heading__eyebrow {
   color: var(--color-salvia-oscuro);
   font-size: 0.8125em;
@@ -506,6 +510,7 @@ ul {
   gap: 1.5rem;
 }
 
+/* Tarjeta de categoría: foto arriba y texto debajo; overflow: hidden redondea las esquinas de la foto */
 .categoria-card {
   flex: 1;
   display: flex;
@@ -515,6 +520,7 @@ ul {
   background-color: var(--color-blanco);
 }
 
+/* Altura fija de 18.75rem: todas las fotos miden igual aunque su proporción sea distinta */
 .categoria-card__foto {
   display: flex;
   flex-direction: column;
@@ -566,7 +572,7 @@ ul {
   text-decoration: underline;
 }
 
-/* 10. PRODUCTOS DESTACADOS */
+/* 10. PRODUCTOS DESTACADOS: cuadrícula de tarjetas de producto (también se usa en la tienda) */
 .productos {
   padding: 6rem 0;
 }
@@ -585,6 +591,7 @@ ul {
   gap: 1.5rem;
 }
 
+/* Tarjeta de producto: caja blanca con borde y sombra suave */
 .producto-card {
   display: flex;
   flex-direction: column;
@@ -596,6 +603,7 @@ ul {
   box-shadow: 0 0.5rem 0.75rem var(--color-sombra-suave);
 }
 
+/* Altura fija de 15.75rem para que todas las tarjetas queden alineadas */
 .producto-card__foto {
   display: flex;
   flex-direction: column;
@@ -645,6 +653,7 @@ ul {
   line-height: 1.2;
 }
 
+/* margin-top: auto empuja el precio y el botón + al final de la tarjeta */
 .producto-card__precio-fila {
   display: flex;
   align-items: center;
@@ -659,6 +668,7 @@ ul {
   font-weight: 700;
 }
 
+/* Botón redondo "+" que añade el producto a la cesta (lo gestiona el JavaScript) */
 .producto-card__anadir {
   display: flex;
   align-items: center;
@@ -676,7 +686,7 @@ ul {
   background-color: var(--color-terracota-oscuro);
 }
 
-/* 11. BANNER PERSONALIZADOS */
+/* 11. BANNER PERSONALIZADOS: franja de color que invita a pedir un regalo a medida */
 .banner-personalizados {
   padding: 6rem 0;
 }
@@ -718,13 +728,14 @@ ul {
   font-size: 1.25em;
 }
 
+/* Botón claro para usar sobre el fondo terracota del banner */
 .btn--light {
   background-color: var(--color-crema);
   color: var(--color-terracota);
   flex-shrink: 0;
 }
 
-/* 12. NUESTRO TALLER */
+/* 12. NUESTRO TALLER: foto y texto con los pasos resumidos (index) y el componente .paso */
 .taller {
   padding: 6rem 0;
   background-color: var(--color-rosa-arena);
@@ -764,6 +775,7 @@ ul {
   gap: 2rem;
 }
 
+/* Dentro del taller el título no necesita el margen inferior habitual */
 .taller__texto .section-heading {
   margin-bottom: 0;
 }
@@ -785,6 +797,7 @@ ul {
   gap: 0.875rem;
 }
 
+/* Círculo con el número del paso; fondo salvia oscuro para que el texto blanco tenga buen contraste */
 .paso__numero {
   display: flex;
   align-items: center;
@@ -810,7 +823,7 @@ ul {
   color: var(--color-gris);
 }
 
-/* 13. OPINIONES */
+/* 13. OPINIONES: testimonios de clientes en tarjetas */
 .opiniones {
   padding: 6rem 0;
 }
@@ -820,6 +833,7 @@ ul {
   gap: 1.5rem;
 }
 
+/* Tarjeta de opinión: las tres miden lo mismo gracias a flex: 1 */
 .testimonio {
   flex: 1;
   display: flex;
@@ -849,6 +863,7 @@ ul {
   gap: 0.75rem;
 }
 
+/* Círculo de color en lugar de una foto de la clienta */
 .testimonio__avatar {
   flex-shrink: 0;
   width: 2.5rem;
@@ -866,7 +881,7 @@ ul {
   font-size: 0.875em;
 }
 
-/* 14. BENEFICIOS */
+/* 14. BENEFICIOS: fila de ventajas con icono y texto */
 .beneficios {
   padding: 3rem 0;
   border-top: 1px solid var(--color-linea);
