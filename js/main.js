@@ -310,10 +310,11 @@ if (sliderHistoria) {
   });
 }
 
-/* 7. CESTA DE COMPRA + PEDIDO POR WHATSAPP */
-const WHATSAPP_NUMERO = "34670526950";
+/* 7. CESTA DE COMPRA + PEDIDO POR WHATSAPP: carrito en localStorage, dialog y mensaje de WhatsApp */
+const WHATSAPP_NUMERO = "34670526950"; // Número de WhatsApp de ViLu, con prefijo de país y sin +
 
 function leerCarrito() {
+  // Devuelve el carrito guardado en localStorage (clave viluCarrito) o una lista vacía
   const guardado = localStorage.getItem("viluCarrito");
   if (guardado) {
     return JSON.parse(guardado);
@@ -323,10 +324,12 @@ function leerCarrito() {
 }
 
 function guardarCarrito(carrito) {
+  // Guarda el carrito en localStorage como texto JSON
   localStorage.setItem("viluCarrito", JSON.stringify(carrito));
 }
 
 function actualizarContadorCarrito() {
+  // Suma las cantidades y escribe el total en el globo de la cesta de cada cabecera
   const carrito = leerCarrito();
   let totalProductos = 0;
 
@@ -350,6 +353,7 @@ tarjetasProducto.forEach((tarjeta) => {
 
   if (botonAnadir) {
     botonAnadir.addEventListener("click", () => {
+      // Añade el producto al carrito (suma 1 si ya estaba) y actualiza el contador
       const nombre = tarjeta
         .querySelector(".producto-card__nombre")
         .textContent.trim();
@@ -371,10 +375,11 @@ tarjetasProducto.forEach((tarjeta) => {
 });
 
 /* Dialog de la cesta */
-const dialogoCarrito = document.querySelector("#carrito");
+const dialogoCarrito = document.querySelector("#carrito"); // dialog de la cesta
 const botonesCart = document.querySelectorAll(".cart");
 
 function cambiarCantidad(nombre, cambio) {
+  // Suma o resta unidades; si llega a 0 quita el producto y repinta la cesta. Eventos: botones − y +
   const carrito = leerCarrito();
   const producto = carrito.find((item) => item.nombre === nombre);
 
@@ -391,6 +396,7 @@ function cambiarCantidad(nombre, cambio) {
 }
 
 function pintarCarrito() {
+  // Dibuja las líneas con createElement y calcula el total; si está vacía solo activa carrito--vacio
   const carrito = leerCarrito();
   const lista = dialogoCarrito.querySelector(".carrito__lista");
   const totalTexto = dialogoCarrito.querySelector(".carrito__total");
@@ -430,6 +436,7 @@ function pintarCarrito() {
     quitarBoton.type = "button";
     quitarBoton.textContent = "Quitar";
     quitarBoton.addEventListener("click", () => {
+      // Quita el producto entero de la cesta
       const carritoActual = leerCarrito();
       const nuevoCarrito = carritoActual.filter(
         (unItem) => unItem.nombre !== item.nombre,
@@ -448,6 +455,7 @@ function pintarCarrito() {
     menosBoton.textContent = "−";
     menosBoton.setAttribute("title", "Quitar una unidad");
     menosBoton.addEventListener("click", () => {
+      // Resta una unidad
       cambiarCantidad(item.nombre, -1);
     });
 
@@ -457,6 +465,7 @@ function pintarCarrito() {
     masBoton.textContent = "+";
     masBoton.setAttribute("title", "Añadir una unidad");
     masBoton.addEventListener("click", () => {
+      // Suma una unidad
       cambiarCantidad(item.nombre, 1);
     });
 
@@ -474,16 +483,20 @@ function pintarCarrito() {
 }
 
 if (dialogoCarrito) {
+  // Solo en las páginas con cesta: conecta los botones
   function abrirCarrito() {
+    // Repinta la cesta y abre el dialog. Evento: click en el botón de la cesta de la cabecera
     pintarCarrito();
     dialogoCarrito.showModal();
   }
 
   function cerrarCarrito() {
+    // Cierra la cesta. Evento: click en el botón cerrar
     dialogoCarrito.close();
   }
 
   function enviarPedido() {
+    // Crea el mensaje con líneas y total y abre WhatsApp (wa.me) con el texto escrito. Evento: click en Enviar pedido
     const carrito = leerCarrito();
     let mensaje = "Hola, quiero hacer este pedido:\n";
     let total = 0;
@@ -522,13 +535,14 @@ if (dialogoCarrito) {
   botonEnviarWhatsApp.addEventListener("click", enviarPedido);
 }
 
-/* 8. VALIDACIÓN DE NEWSLETTER Y FORMULARIO DE CONTACTO */
-const formulariosNewsletter = document.querySelectorAll(".newsletter");
+/* 8. VALIDACIÓN DE NEWSLETTER Y FORMULARIO DE CONTACTO: comprueba los campos (demostración) */
+const formulariosNewsletter = document.querySelectorAll(".newsletter"); // Suscripción del pie
 
 formulariosNewsletter.forEach((formulario) => {
   const mensajeNewsletter = formulario.querySelector(".newsletter__mensaje");
 
   formulario.addEventListener("submit", (e) => {
+    // Valida el correo (no vacío y con @); es una demostración y no se guarda nada
     e.preventDefault();
 
     const email = formulario.querySelector(".newsletter__input").value.trim();
@@ -547,7 +561,7 @@ formulariosNewsletter.forEach((formulario) => {
   });
 });
 
-const formularioContacto = document.querySelector(".formulario-contacto");
+const formularioContacto = document.querySelector(".formulario-contacto"); // Solo en contacto.html
 
 if (formularioContacto) {
   const mensajeContacto = formularioContacto.querySelector(
@@ -555,6 +569,7 @@ if (formularioContacto) {
   );
 
   formularioContacto.addEventListener("submit", (e) => {
+    // Comprueba nombre, correo y mensaje (no vacíos, correo con @); demostración, no envía datos
     e.preventDefault();
 
     const nombre = formularioContacto.querySelector("#nombre").value.trim();
