@@ -925,7 +925,8 @@ ul {
   font-size: 0.875em;
 }
 
-/* 16. CABECERA DE PÁGINA (tienda, taller, personalizados, contacto) */
+/* 15. CABECERA DE PÁGINA (tienda, taller, personalizados, historia y contacto): título y presentación */
+/* Franja de color rosa arena que abre cada página interior */
 .cabecera-pagina {
   padding: 4.5rem 0 3.5rem;
   background-color: var(--color-rosa-arena);
@@ -958,7 +959,7 @@ ul {
   font-size: 1.25em;
 }
 
-/* 17. CATÁLOGO (tienda) */
+/* 16. CATÁLOGO (tienda): barra de filtros por categoría y contador de productos */
 .catalogo {
   padding: 6rem 0;
 }
@@ -970,6 +971,7 @@ ul {
   margin-bottom: 1.5rem;
 }
 
+/* Chips de filtro: se envuelven en varias líneas si no caben */
 .catalogo__filtros {
   display: flex;
   flex-wrap: wrap;
@@ -987,6 +989,7 @@ ul {
   cursor: pointer;
 }
 
+/* Chip seleccionado: la clase la pone el JavaScript al filtrar */
 .chip-filtro--activo {
   background-color: var(--color-cacao);
   border-color: var(--color-cacao);
@@ -998,7 +1001,7 @@ ul {
   margin-bottom: 1.5rem;
 }
 
-/* 18. QUIÉNES SOMOS (taller) */
+/* 17. QUIÉNES SOMOS (taller y nuestra historia): foto, texto y datos destacados */
 .quienes-somos {
   padding: 6rem 0;
 }
@@ -1047,6 +1050,7 @@ ul {
   gap: 2.5rem;
 }
 
+/* Dato destacado: cifra grande y etiqueta pequeña */
 .dato {
   display: flex;
   flex-direction: column;
@@ -1066,7 +1070,7 @@ ul {
   font-size: 0.875em;
 }
 
-/* 19. PROCESO (taller) */
+/* 18. PROCESO (taller y personalizados): fondo de color y pasos numerados */
 .proceso {
   padding: 6rem 0;
   background-color: var(--color-rosa-arena);
@@ -1077,7 +1081,7 @@ ul {
   gap: 2rem;
 }
 
-/* 20. GALERÍA DE TRABAJOS (taller) */
+/* 19. GALERÍA DE TRABAJOS (taller): cuadrícula de fotos cuadradas que abren el lightbox */
 .galeria {
   padding: 6rem 0;
 }
@@ -1088,6 +1092,7 @@ ul {
   gap: 1.5rem;
 }
 
+/* Casilla cuadrada (aspect-ratio: 1 / 1): todas las fotos tienen el mismo tamaño */
 .galeria__foto {
   display: flex;
   flex-direction: column;
@@ -1108,12 +1113,12 @@ ul {
   object-fit: cover;
 }
 
-/* 21. QUÉ PUEDES PERSONALIZAR (personalizados) */
+/* 20. QUÉ PUEDES PERSONALIZAR (personalizados): sección que reutiliza las tarjetas de categoría */
 .que-personalizar {
   padding: 6rem 0;
 }
 
-/* 22. CONTACTO: FORMULARIO Y DATOS (contacto) */
+/* 21. CONTACTO (contacto): formulario de mensaje y tarjetas con los datos de contacto */
 .contacto {
   padding: 6rem 0;
 }
@@ -1124,6 +1129,7 @@ ul {
   gap: 3rem;
 }
 
+/* Tarjeta blanca del formulario; ocupa el espacio que deja la columna de datos */
 .formulario-contacto {
   flex: 1;
   display: flex;
@@ -1146,6 +1152,7 @@ ul {
   gap: 1rem;
 }
 
+/* Campo: etiqueta encima y entrada debajo; min-width: 0 evita que desborde en pantallas pequeñas */
 .campo {
   flex: 1;
   display: flex;
@@ -1169,6 +1176,7 @@ ul {
   width: 100%;
 }
 
+/* Área de texto del mensaje: solo se puede estirar en vertical */
 .campo__input--textarea {
   height: 8.75rem;
   resize: vertical;
@@ -1182,6 +1190,7 @@ ul {
   gap: 1rem;
 }
 
+/* Tarjeta con icono y texto para cada dato de contacto */
 .tarjeta-contacto {
   display: flex;
   align-items: center;
@@ -1217,7 +1226,7 @@ ul {
   font-size: 0.875em;
 }
 
-/* 23. PREGUNTAS FRECUENTES (contacto) */
+/* 22. PREGUNTAS FRECUENTES (contacto): acordeón con details y summary */
 .preguntas {
   padding: 6rem 0;
   background-color: var(--color-rosa-arena);
@@ -1227,6 +1236,7 @@ ul {
   margin-bottom: 1rem;
 }
 
+/* Pregunta: caja blanca que envuelve el details nativo */
 .pregunta {
   background-color: var(--color-blanco);
   border-radius: 1rem;
@@ -1234,6 +1244,7 @@ ul {
   margin-bottom: 0.625rem;
 }
 
+/* Fila clicable de la pregunta; list-style: none y la regla siguiente quitan el triángulo del navegador */
 .pregunta__resumen {
   display: flex;
   align-items: center;
@@ -1258,17 +1269,19 @@ ul {
   margin-top: 0.625rem;
 }
 
-/* 24. NUESTRA HISTORIA */
+/* 23. NUESTRA HISTORIA: slider de vídeos verticales con flechas y puntos (lo mueve el JavaScript) */
 .historia-videos {
   padding-block: 6rem;
 }
 
+/* Slider: flecha, vídeo y flecha en una fila */
 .historia-slider {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
+/* Ventana del vídeo vertical (9 / 16); el resto de vídeos queda oculto */
 .historia-slider__viewport {
   flex: 1;
   max-width: 22.5rem;
@@ -1280,6 +1293,7 @@ ul {
   box-shadow: 0 8px 24px var(--color-sombra-suave);
 }
 
+/* Vídeos apilados en el mismo sitio; solo se ve el que tiene la clase --activo (transición de opacidad) */
 .historia-slider__item {
   position: absolute;
   inset: 0;
@@ -1328,6 +1342,7 @@ ul {
   display: flex;
 }
 
+/* Zona táctil de 1.5rem con un punto visible más pequeño (padding + background-clip) */
 .historia-slider__punto {
   width: 1.5rem;
   height: 1.5rem;
@@ -1349,7 +1364,7 @@ ul {
   color: var(--color-cacao);
 }
 
-/* 25. VIDEOS DE PROCESO (taller) */
+/* 24. VÍDEOS DE PROCESO (taller): carrusel que muestra 3, 2 o 1 vídeos según el ancho */
 .taller-proceso {
   padding-block: 6rem;
 }
@@ -1360,11 +1375,13 @@ ul {
   gap: 1rem;
 }
 
+/* Ventana del carrusel: oculta los vídeos que quedan fuera */
 .taller-proceso__viewport {
   flex: 1;
   overflow: hidden;
 }
 
+/* Fila de vídeos: el JavaScript la mueve con margin-left; el gap va en px porque el JS suma 24 px por paso */
 .taller-proceso__grid {
   display: flex;
   gap: 24px;
@@ -1373,18 +1390,21 @@ ul {
 }
 
 .taller-proceso__item {
+  /* 3 vídeos por pantalla; en tablet y móvil se reduce a 2 y 1 (reglas @media siguientes) */
   flex: 0 0 calc(33.333% - 16px);
   border-radius: 1rem;
   overflow: hidden;
   box-shadow: 0 8px 24px var(--color-sombra-suave);
 }
 
+/* Tablet: el carrusel muestra 2 vídeos a la vez */
 @media (max-width: 1023px) {
   .taller-proceso__item {
     flex-basis: calc(50% - 12px);
   }
 }
 
+/* Móvil: el carrusel muestra 1 vídeo a la vez */
 @media (max-width: 639px) {
   .taller-proceso__item {
     flex-basis: 100%;
@@ -1407,6 +1427,7 @@ ul {
   box-shadow: 0 0.125rem 0.5rem var(--color-sombra-boton);
 }
 
+/* Flecha desactivada en el primer o el último vídeo (clase que pone el JavaScript) */
 .taller-proceso__flecha.inactive {
   opacity: 0.35;
   cursor: not-allowed;
