@@ -1,4 +1,4 @@
-/* Reset CSS */
+/* RESET CSS: quita márgenes, rellenos y bordes por defecto; border-box incluye relleno y borde en el ancho */
 
 * {
   margin: 0;
@@ -7,7 +7,7 @@
   box-sizing: border-box;
 }
 
-/* 1. FUENTES */
+/* 1. FUENTES: DM Sans (texto) y Fraunces (títulos), en local con formato woff2 */
 @font-face {
   font-family: "DM Sans";
   src: url("../fonts/dm-sans.woff2") format("woff2");
@@ -24,8 +24,9 @@
   font-style: normal;
 }
 
-/* 2. VARIABLES colores que use en Figma) */
+/* 2. VARIABLES: colores de la marca, sombras y tipografías; el resto del CSS solo usa estas variables */
 :root {
+  /* Colores de la marca (los del diseño de Figma) */
   --color-crema: #fff8f1;
   --color-cacao: #2b1e1a;
   --color-terracota: #b6563e;
@@ -38,17 +39,19 @@
   --color-rosa-arena: #f3dcd2;
   --color-sombra: #2b1e1a80;
   --color-lightbox-fondo: #2b1e1aed;
+  /* Sombras y fondos translúcidos */
   --color-sombra-suave: rgba(43, 30, 26, 0.06);
   --color-sombra-media: rgba(43, 30, 26, 0.12);
   --color-sombra-boton: rgba(0, 0, 0, 0.15);
   --color-sombra-flecha: rgba(0, 0, 0, 0.25);
 
+  /* Tipografías con una de respaldo por si no carga la fuente */
   --font-main: "DM Sans", Arial, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
   /* solo para títulos grandes */
 }
 
-/* 3. BASE */
+/* 3. BASE: estilos generales de la página (fondo, texto, imágenes, listas y ancho del contenido) */
 body {
   background-color: var(--color-crema);
   color: var(--color-cacao);
@@ -61,10 +64,12 @@ img {
   max-width: 100%;
 }
 
+/* picture no genera caja propia: la imagen se comporta como si no estuviera envuelta */
 picture {
   display: contents;
 }
 
+/* source solo indica qué imagen cargar y no se pinta (sin esto crea huecos en los contenedores flex) */
 source {
   display: none;
 }
@@ -73,13 +78,14 @@ ul {
   list-style: none;
 }
 
+/* Contenedor central: 90% del ancho con un máximo de 75rem, centrado */
 .container {
   width: 90%;
   max-width: 75rem;
   margin: 0 auto;
 }
 
-/* 4. BOTÓN */
+/* 4. BOTÓN: estilo común (.btn) y variantes primaria y secundaria */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -96,6 +102,7 @@ ul {
   transition: background-color 0.2s;
 }
 
+/* Botón principal: fondo terracota con texto blanco */
 .btn--primary {
   background-color: var(--color-terracota);
   color: var(--color-blanco);
@@ -105,6 +112,7 @@ ul {
   background-color: var(--color-terracota-oscuro);
 }
 
+/* Botón secundario: solo borde; se rellena al pasar el ratón */
 .btn--secondary {
   border: 2px solid var(--color-cacao);
   color: var(--color-cacao);
@@ -116,7 +124,7 @@ ul {
   color: var(--color-crema);
 }
 
-/* 5. LOGO (header y footer) */
+/* 5. LOGO: imagen y texto de la marca, en versión oscura (cabecera) y clara (pie) */
 .logo {
   display: flex;
   align-items: center;
@@ -125,6 +133,7 @@ ul {
   text-decoration: none;
 }
 
+/* Versión clara del texto del logo, para el fondo oscuro del pie */
 .logo--light {
   color: var(--color-crema);
 }
@@ -165,11 +174,12 @@ ul {
   color: var(--color-crema);
 }
 
-/* 6. HEADER */
+/* 6. HEADER: cabecera con el logo, el menú de escritorio y la cesta */
 .header {
   border-bottom: 1px solid var(--color-linea);
 }
 
+/* Fila de la cabecera: logo a la izquierda y menú y cesta a la derecha */
 .header__container {
   display: flex;
   align-items: center;
@@ -205,12 +215,14 @@ ul {
   background-color: var(--color-terracota-oscuro);
 }
 
+/* Cesta, botón de WhatsApp y botón hamburguesa alineados a la derecha */
 .header__actions {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
+/* Botón redondo de la cesta; position: relative sirve para colocar el contador encima */
 .cart {
   position: relative;
   display: flex;
@@ -224,6 +236,7 @@ ul {
   cursor: pointer;
 }
 
+/* Globo con el número de productos, pegado a la esquina del botón */
 .cart__count {
   position: absolute;
   top: -0.125rem;
@@ -240,7 +253,7 @@ ul {
   font-weight: 700;
 }
 
-/* 7. FOOTER */
+/* 7. FOOTER: pie de página en fondo oscuro con columnas, redes y suscripción */
 .footer {
   padding-top: 4.5rem;
   background-color: var(--color-cacao);
@@ -257,6 +270,7 @@ ul {
   margin-top: 1rem;
 }
 
+/* Títulos de columna en mayúsculas y con letra espaciada */
 .footer__title {
   margin-bottom: 0.75rem;
   color: var(--color-salvia);
@@ -282,6 +296,7 @@ ul {
   text-decoration: underline;
 }
 
+/* Oculta el texto a la vista pero lo deja para lectores de pantalla (display: none lo escondería también) */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -294,6 +309,7 @@ ul {
   border: 0;
 }
 
+/* Iconos de redes sociales en fila */
 .social {
   display: flex;
   gap: 0.75rem;
@@ -319,6 +335,7 @@ ul {
   margin-bottom: 0.75rem;
 }
 
+/* Caja redonda de la suscripción: contiene el campo y el botón */
 .newsletter__box {
   display: flex;
   align-items: center;
@@ -338,6 +355,7 @@ ul {
   font-size: 1em;
 }
 
+/* Barra inferior con el copyright y los créditos, separada por una línea */
 .footer__bottom {
   display: flex;
   justify-content: space-between;
