@@ -1,27 +1,30 @@
 /* =========================================================
-   ViLu · main.js (PEC 5)
+   ViLu · main.js (proyecto final)
    Un solo archivo para todas las páginas.
    Cada sección comprueba que sus elementos existen
    antes de usarlos (no todas las páginas tienen todo).
    ========================================================= */
 
-/* 1. MENÚ MÓVIL (hamburguesa) · todas las páginas */
-const cabecera = document.querySelector(".header");
+/* 1. MENÚ MÓVIL (hamburguesa) · todas las páginas: abre y cierra el panel lateral */
+const cabecera = document.querySelector(".header"); // Cabecera, botón hamburguesa y fondo del menú
 const botonMenu = document.querySelector(".menu-boton");
 const fondoMenu = document.querySelector(".menu-fondo");
 
 function abrirCerrarMenu() {
+  // Abre o cierra el menú móvil y actualiza aria-expanded. Evento: click en el botón hamburguesa
   cabecera.classList.toggle("header--menu-abierto");
   const menuAbierto = cabecera.classList.contains("header--menu-abierto");
   botonMenu.setAttribute("aria-expanded", menuAbierto);
 }
 
 function cerrarMenu() {
+  // Cierra el menú móvil. Eventos: click en el fondo oscuro y tecla Escape
   cabecera.classList.remove("header--menu-abierto");
   botonMenu.setAttribute("aria-expanded", false);
 }
 
 if (botonMenu) {
+  // Solo si la página tiene botón de menú: conecta los eventos
   botonMenu.addEventListener("click", abrirCerrarMenu);
   fondoMenu.addEventListener("click", cerrarMenu);
 
@@ -32,8 +35,8 @@ if (botonMenu) {
   });
 }
 
-/* 2. LIGHTBOX (galería "Momentos") · taller.html */
-const lightbox = document.querySelector("#lightbox");
+/* 2. LIGHTBOX (galería "Momentos") · taller.html: amplía la foto elegida con flechas y teclado */
+const lightbox = document.querySelector("#lightbox"); // dialog del lightbox (solo en taller.html)
 
 if (lightbox) {
   const fotos = document.querySelectorAll(".galeria__imagen");
@@ -44,18 +47,21 @@ if (lightbox) {
   let indiceActual = 0;
 
   function mostrarFoto(indice) {
+    // Muestra en el lightbox la foto con ese índice (copia el src y el alt de la miniatura)
     indiceActual = indice;
     lightboxImagen.src = fotos[indiceActual].src;
     lightboxImagen.alt = fotos[indiceActual].alt;
   }
 
   function cambiarFoto(pasos) {
+    // Avanza (+1) o retrocede (-1) y da la vuelta: tras la última vuelve a la primera
     const totalFotos = fotos.length;
     const nuevoIndice = (indiceActual + pasos + totalFotos) % totalFotos;
     mostrarFoto(nuevoIndice);
   }
 
   fotos.forEach((foto, indice) => {
+    // Cada foto de la galería abre el lightbox en su posición
     const botonFoto = foto.closest(".galeria__boton");
     botonFoto.addEventListener("click", () => {
       mostrarFoto(indice);
@@ -64,14 +70,17 @@ if (lightbox) {
   });
 
   function cerrarLightbox() {
+    // Cierra el lightbox. Evento: click en el botón cerrar
     lightbox.close();
   }
 
   function fotoAnterior() {
+    // Foto anterior. Evento: click en la flecha izquierda
     cambiarFoto(-1);
   }
 
   function fotoSiguiente() {
+    // Foto siguiente. Evento: click en la flecha derecha
     cambiarFoto(1);
   }
 
@@ -80,23 +89,25 @@ if (lightbox) {
   botonSiguiente.addEventListener("click", fotoSiguiente);
 
   lightbox.addEventListener("click", (e) => {
+    // Cierra el lightbox al hacer clic fuera de la foto (en el fondo del dialog)
     if (e.target === lightbox) {
       lightbox.close();
     }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (!lightbox.open) return;
+    if (!lightbox.open) return; // Las flechas del teclado solo actúan con el lightbox abierto
     if (e.key === "ArrowLeft") cambiarFoto(-1);
     if (e.key === "ArrowRight") cambiarFoto(1);
   });
 }
 
-/* 3. ACORDEÓN FAQ (cierra las demás) · contacto.html */
-const preguntas = document.querySelectorAll(".pregunta");
+/* 3. ACORDEÓN FAQ (cierra las demás) · contacto.html: cambia el icono +/− y deja una abierta */
+const preguntas = document.querySelectorAll(".pregunta"); // Todas las preguntas (elementos details)
 
 preguntas.forEach((pregunta) => {
   pregunta.addEventListener("toggle", () => {
+    // Al abrir o cerrar una pregunta: cambia el icono +/− y cierra las demás abiertas
     const icono = pregunta.querySelector(".pregunta__icono");
     icono.textContent = pregunta.open ? "−" : "+";
 
@@ -110,20 +121,21 @@ preguntas.forEach((pregunta) => {
   });
 });
 
-/* 4. FILTROS DE TIENDA · tienda.html */
-const chipsFiltro = document.querySelectorAll(".chip-filtro");
+/* 4. FILTROS DE TIENDA · tienda.html: muestra solo los productos de la categoría elegida */
+const chipsFiltro = document.querySelectorAll(".chip-filtro"); // Botones de filtro de categoría
 const productos = document.querySelectorAll(".producto-card");
 const contadorProductos = document.querySelector(".catalogo__contador");
 
 chipsFiltro.forEach((chip) => {
   chip.addEventListener("click", () => {
+    // Al pulsar un chip: lo marca como activo y muestra solo los productos de su categoría
     chipsFiltro.forEach((otroChip) => {
       otroChip.classList.remove("chip-filtro--activo");
     });
     chip.classList.add("chip-filtro--activo");
 
     const categoria = chip.dataset.categoria;
-    let visibles = 0;
+    let visibles = 0; // Productos que se siguen mostrando
 
     productos.forEach((producto) => {
       const coincide =
