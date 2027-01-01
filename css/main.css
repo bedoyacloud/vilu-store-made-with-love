@@ -1440,7 +1440,7 @@ ul {
   height: auto;
 }
 
-/* 26. MENÚ MÓVIL (hamburguesa) */
+/* 25. MENÚ MÓVIL (hamburguesa): botón de tres rayas y fondo; el panel lateral se define en el responsive */
 .menu-boton {
   display: none;
 }
@@ -1449,6 +1449,7 @@ ul {
   display: none;
 }
 
+/* Cada raya del botón; la transición permite animarlas hasta formar una X */
 .menu-boton__linea {
   display: block;
   width: 1.25rem;
@@ -1473,7 +1474,8 @@ ul {
   transform: rotate(-45deg);
 }
 
-/* 27. LIGHTBOX (galería de Taller) */
+/* 26. LIGHTBOX (galería de Taller): ventana dialog que amplía la foto elegida */
+/* Botón transparente que envuelve cada foto para poder abrirla también con el teclado */
 .galeria__boton {
   display: block;
   width: 100%;
@@ -1484,6 +1486,7 @@ ul {
   cursor: pointer;
 }
 
+/* dialog nativo: oculto hasta que se abre; z-index alto para quedar por encima de todo */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1498,12 +1501,14 @@ ul {
   background-color: transparent;
 }
 
+/* Al abrirse se muestra centrado con flex */
 .lightbox[open] {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* Fondo oscuro detrás de la foto */
 .lightbox::backdrop {
   background-color: var(--color-lightbox-fondo);
 }
@@ -1531,6 +1536,7 @@ ul {
   box-shadow: 0 0.125rem 0.5rem var(--color-sombra-flecha);
 }
 
+/* Posición de cada botón del lightbox (los estilos comunes están en la regla anterior) */
 .lightbox__cerrar {
   top: 1rem;
   right: 1rem;
@@ -1548,7 +1554,7 @@ ul {
   transform: translateY(-50%);
 }
 
-/* 28. CESTA DE COMPRA (carrito) */
+/* 27. CESTA DE COMPRA (carrito): ventana dialog con las líneas, el total y el envío por WhatsApp */
 .carrito {
   width: 100%;
   max-width: 24rem;
@@ -1559,6 +1565,7 @@ ul {
   background-color: var(--color-crema);
 }
 
+/* Fondo oscuro translúcido detrás de la cesta */
 .carrito::backdrop {
   background-color: var(--color-sombra);
 }
@@ -1581,6 +1588,7 @@ ul {
   font-family: var(--font-display);
 }
 
+/* Lista de líneas de la cesta (la rellena el JavaScript) */
 .carrito__lista {
   list-style: none;
   padding: 0;
@@ -1616,6 +1624,7 @@ ul {
   font-size: 0.85rem;
 }
 
+/* Botones − y + de cantidad y "Quitar" de cada línea */
 .carrito__item-acciones {
   display: flex;
   align-items: center;
@@ -1661,6 +1670,7 @@ ul {
   cursor: pointer;
 }
 
+/* Cesta vacía: el JS añade carrito--vacio al dialog; se oculta lista, total y botón y se muestra el aviso */
 .carrito--vacio .carrito__lista,
 .carrito--vacio .carrito__total-fila,
 .carrito--vacio .carrito__enviar {
@@ -1671,7 +1681,8 @@ ul {
   display: block;
 }
 
-/* 29. VALIDACIÓN DE FORMULARIOS (newsletter y contacto) */
+/* 28. VALIDACIÓN DE FORMULARIOS (newsletter y contacto): mensajes de error y de éxito */
+/* Mensaje bajo el campo de suscripción; el color lo da la clase --error o --exito (la pone el JavaScript) */
 .newsletter__mensaje {
   margin-top: 0.5rem;
   font-size: 0.85rem;
@@ -1685,6 +1696,7 @@ ul {
   color: var(--color-salvia);
 }
 
+/* Mensaje del formulario de contacto; mismo criterio de colores que el de la suscripción */
 .formulario-contacto__mensaje {
   margin-top: 0.5rem;
   font-size: 0.9rem;
@@ -1699,7 +1711,7 @@ ul {
   font-weight: 600;
 }
 
-/* 29B. HOVER, ACTIVE Y TRANSICIONES (elementos interactivos) */
+/* 29. HOVER, ACTIVE Y TRANSICIONES: respuesta visual de botones y enlaces al pasar el ratón o pulsarlos */
 
 /* Transición suave al entrar y al salir del hover (sin usar all) */
 .logo,
@@ -1801,7 +1813,8 @@ ul {
   filter: brightness(0.85);
 }
 
-/* 30. RESPONSIVE */
+/* 30. RESPONSIVE: ajustes por ancho de pantalla (1200, 1279, 991, 768 y 480 px) */
+/* Pantallas medianas: el pie y los productos pasan a 2 columnas */
 @media (max-width: 1200px) {
   .footer__columns {
     grid-template-columns: repeat(2, 1fr);
@@ -1813,6 +1826,7 @@ ul {
   }
 }
 
+/* Menú hamburguesa: por debajo de 1279px el menú de escritorio no cabe y pasa a ser un panel lateral */
 @media (max-width: 1279px) {
   .menu-boton {
     position: relative;
@@ -1916,6 +1930,7 @@ ul {
   }
 }
 
+/* Tablet: hero y secciones con foto pasan a una sola columna */
 @media (max-width: 991px) {
   .hero__container {
     flex-direction: column;
@@ -1942,6 +1957,7 @@ ul {
   }
 }
 
+/* Móvil grande: casi todas las filas pasan a columna y las cuadrículas se reducen */
 @media (max-width: 768px) {
   .contacto__grid {
     flex-direction: column;
@@ -1992,6 +2008,7 @@ ul {
   }
 }
 
+/* Móvil pequeño: títulos y logo más pequeños, pie en una columna */
 @media (max-width: 480px) {
   .quienes-somos__datos {
     flex-wrap: wrap;

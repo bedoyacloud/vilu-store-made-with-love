@@ -40,7 +40,7 @@ Cada cambio se hizo en un commit propio (ver tabla más abajo):
 - **Imágenes**: cada foto es un `<picture>` con 3 `<source media>` (móvil, tableta y escritorio) en WebP y un `<img>` de respaldo con `alt`, `width`, `height` y `loading="lazy"` (salvo la del lightbox). Ninguna imagen pesa más de 900 KB ni supera los 2000 px.
 - **Enlaces y formularios**: enlaces con `title`, `target` y `rel` donde corresponde; todos los campos con `<label>`; formularios con `action` y `method`; todos los botones con `title`.
 - **CSS**: sin `!important`, sin selectores vacíos, clases en BEM, especificidad máxima 31 y más del 90 % de las medidas en `rem`/`em` (quedan en `px` solo bordes finos, sombras y el `gap` del carrusel, que el JS necesita en píxeles); los `@media` están en `px`.
-- **Hover, active y transiciones** en botones, enlaces, tarjetas y flechas (sección 29B del CSS), solo sobre las propiedades que cambian (nunca `all`).
+- **Hover, active y transiciones** en botones, enlaces, tarjetas y flechas (sección 29 del CSS), solo sobre las propiedades que cambian (nunca `all`).
 - **JavaScript**: manejadores con nombre (`abrirCarrito`, `cerrarLightbox`, `enviarPedido`…), sin `onclick` en el HTML, y todo lo clicable es un `button` (también el fondo que cierra el menú móvil).
 - **Responsive**: sin desbordamiento horizontal en las 6 páginas entre 320 y 2560 px; menú hamburguesa por debajo de 1280 px; portada, taller y "quiénes somos" apilados por debajo de 992 px.
 - **Accesibilidad**: contraste AA en textos (tonos oscuros de terracota y salvia), puntos del slider con zona táctil de 24 px y `aria-expanded` en el menú.
