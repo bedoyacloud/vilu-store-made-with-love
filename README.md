@@ -63,7 +63,7 @@ Medido con [Unlighthouse](https://unlighthouse.dev) sobre el sitio publicado (`n
 ### Decisiones tomadas
 
 - **`loading="lazy"` en todas las fotos**, también en la primera pantalla, porque así lo recomendó el profesor. Quitarlo en las primeras imágenes subiría el rendimiento móvil a 99–100, pero se mantiene la recomendación.
-- **Iconos como `<img src="…svg">`**: no se usó `<symbol>`; queda como mejora futura (el bloque quedo realizado y pendiente).
+- **Iconos como `<img src="…svg">`**: no se usó `<symbol>`; queda como mejora futura.
 - **Filtros de la tienda** con `style.display`, que es lo que vimos en clase.
 
 ## Bloques de la PEC 04 que quedaron pendientes y ya están resueltos
@@ -142,12 +142,21 @@ Las 6 páginas están conectadas por el mismo menú (header y footer). Desde Ini
 | Foto correcta del servilletero en la portada | `6f79a19` |
 | Formato con Prettier | `2c7322d` |
 | Medidas del slider y de los vídeos de `px` a `rem` | `6149ebb` |
-| README final | (commit de este cambio) |
+| README final | `44b8353`, `24bd7cc` |
+| Contraste de los pasos y proporción del logo del pie | `23c9ae4` |
+| Comentarios del HTML (presentación, bloques comunes y propios de cada página) | `150d72c`, `8419d06`, `44770bb` |
+| Comentarios del CSS (30 secciones numeradas) | `a0ca675`, `267909b`, `8fbf208`, `468de50` |
+| Comentarios del JavaScript | `722343c`, `aa60243`, `a4ee0dc` |
+| `width` y `height` en las fotos con carga diferida (CLS 0,05 → 0) | `99e6d17` |
+| `autocomplete` en los campos de correo y contacto | `de7abc8` |
+| Error del validador W3C y nombre accesible en los diálogos | `d7778bb` |
+| `preload="metadata"` en los vídeos y su reversión (no reducía la descarga en Firefox y en Safari dejaba las tarjetas sin imagen) | `4096ece`, `93c5bce` |
+| Memoria del proyecto en PDF | `832aa09` |
 
 ## Cambios que ya venían de la PEC 04
 
 - **Personalizados no tenía diseño en Figma.** No existe esa página en el archivo, así que la armé yo reutilizando componentes de otras páginas (cabecera, categorías, pasos del proceso y el banner).
 - **Iconos de "beneficios" en Tienda.** En el diseño había un icono de corazón y uno de WhatsApp que no encajaban con el texto, así que los cambié por un icono de regalo y uno de pago.
-- **Iconos nuevos en Contacto.** Solicite a la IA me creara (SVG) los iconos de correo, ubicación y reloj para las tarjetas de contacto, siguiendo el mismo estilo que ya tenía el icono de envío.
+- **Iconos nuevos en Contacto.** Solicité a la IA que me creara (SVG) los iconos de correo, ubicación y reloj para las tarjetas de contacto, siguiendo el mismo estilo que ya tenía el icono de envío.
 - **Catálogo de Tienda y galería de Taller.** Usé CSS Grid para que las tarjetas se repartan en filas y se adapten solas en móvil.
 - **Preguntas frecuentes.** Hechas con `<details>`/`<summary>`, HTML nativo.
